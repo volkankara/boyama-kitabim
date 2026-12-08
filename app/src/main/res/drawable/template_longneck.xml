@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Far hind leg -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M183,261Q203,270 210,295L211,317Q211,323 203,323H190Q183,323 183,316L182,290L172,270Z"/>
+    <!-- Far front leg -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M103,258L125,266L130,299L128,318Q128,324 121,324H108Q99,325 100,316L102,292Z"/>
+    <!-- Head, long neck, body and tail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M37,122C27,119 22,110 27,101C33,91 46,92 53,83C62,68 86,66 98,78C112,94 102,122 102,149C101,176 105,193 117,197C129,196 145,179 172,184C208,190 213,216 229,222C246,228 257,212 265,201C270,195 275,200 274,207C271,237 248,259 221,259Q209,261 201,274Q196,286 197,308L196,326Q196,335 188,335H170Q161,335 163,326L163,297Q163,290 161,285Q145,290 130,287Q119,284 112,281Q112,298 105,321L103,329Q101,336 94,336H75Q66,336 69,326Q81,291 77,275C58,260 55,244 57,222L62,148Q65,126 54,124Q42,126 37,122Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M68,94a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M73,95a4,4 0,1 0,8,0a4,4 0,1 0,-8,0Z"/>
+    <!-- Nostril -->
+    <path android:fillColor="#000000"
+        android:pathData="M33.8,105a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M37,114Q47,119 57,110Q53,125 40,119Q37,117 37,114Z"/>
+    <!-- Pale belly marking follows the underside of the long neck. -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M78,148C83,144 87,151 87,163C85,194 84,221 102,241C116,256 142,257 155,262Q167,269 151,274C119,281 82,262 75,236C69,213 71,171 78,148Z"/>
+    <!-- Large shoulder spot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M116,222C115,210 128,199 140,202C153,207 150,222 138,232C127,240 116,235 116,222Z"/>
+    <!-- Large back spot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M157,205Q165,189 180,194Q192,202 182,216Q171,230 159,223Q152,218 157,205Z"/>
+</vector>

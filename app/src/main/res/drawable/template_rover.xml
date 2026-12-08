@@ -1,0 +1,101 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Earth in the sky -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M197,83a25,25 0,1 0,50,0a25,25 0,1 0,-50,0Z"/>
+    <!-- Land seen from the Moon -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M200,73Q208,63 221,60Q232,60 239,68Q236,74 228,76Q229,84 219,87L212,86Q208,84 209,79Q205,79 200,73Z"/>
+    <!-- Lunar ground -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M27,294Q56,282 84,288Q113,271 147,281Q185,272 210,283Q247,277 273,293Q282,299 269,305C214,325 96,328 31,306Q16,301 27,294Z"/>
+    <!-- Solar panel strut -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M91,149L107,144L128,216L109,219Z"/>
+    <group android:rotation="-11" android:pivotX="81" android:pivotY="159">
+        <!-- Solar array -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M32,137H132Q137,137 137,142V178Q137,183 132,183H32Q27,183 27,178V142Q27,137 32,137Z"/>
+        <!-- Wide solar cells -->
+        <path android:fillColor="@android:color/transparent"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M64,137V183 M101,137V183 M27,160H137"/>
+    </group>
+    <!-- Camera mast -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M179,213V145H191V211Z"/>
+    <!-- Camera head -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M166,127L204,126Q210,126 211,134V148Q210,154 204,154H167Q161,154 161,148V134Q161,129 166,127Z"/>
+    <!-- Camera lens -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M189,140a8,8 0,1 0,16,0a8,8 0,1 0,-16,0Z"/>
+    <!-- Rover chassis -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M56,216Q54,208 63,205L100,197H184Q197,197 204,201L236,213Q243,216 241,228L235,245H73Q59,242 56,230Z"/>
+    <!-- Equipment hatch -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M98,207H153Q158,207 158,212V226Q158,231 153,231H98Q93,231 93,226V212Q93,207 98,207Z"/>
+    <!-- Front instrument -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M180,209H203Q207,209 207,213V222Q207,226 203,226H180Q176,226 176,222V213Q176,209 180,209Z"/>
+    <!-- Wheel suspension -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M53,249L80,234L142,251L207,233L240,246L236,260L210,250L145,270L85,250L60,264Z"/>
+    <!-- Wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M42,261a23,23 0,1 0,46,0a23,23 0,1 0,-46,0Z"/>
+    <!-- Hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M55,261a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"/>
+    <!-- Wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M122,270a25,25 0,1 0,50,0a25,25 0,1 0,-50,0Z"/>
+    <!-- Hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M137,270a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"/>
+    <!-- Wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M206,257a23,23 0,1 0,46,0a23,23 0,1 0,-46,0Z"/>
+    <!-- Hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M219,257a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"/>
+</vector>

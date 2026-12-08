@@ -1,0 +1,59 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Stem -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M139,299Q146,252 142,170L156,171Q161,237 154,299Z"/>
+    <!-- Left leaf -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M146,255C116,261 79,240 66,209C63,202 67,197 74,198C113,198 137,216 146,245Z"/>
+    <!-- Right leaf -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M154,229C158,197 186,182 209,183C218,183 217,189 214,195Q198,227 154,237Z"/>
+    <!-- Petal at top -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M135,127C112,111 115,72 136,62C156,51 176,69 170,92Q166,112 153,128Z"/>
+    <!-- Petal at right -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M158,122C177,90 203,87 218,102C234,120 223,142 202,147Q180,152 161,142Z"/>
+    <!-- Lower right petal -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M161,138C196,141 208,160 198,179C187,202 161,190 152,169Q146,156 148,145Z"/>
+    <!-- Lower left petal -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M149,144C147,174 126,193 106,183C88,173 98,149 117,139Q129,135 143,135Z"/>
+    <!-- Petal at left -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M137,135C111,151 83,144 78,124C72,103 91,91 110,98Q131,106 141,124Z"/>
+    <!-- Flower centre -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M129,134a21,21 0,1 0,42,0a21,21 0,1 0,-42,0Z"/>
+    <!-- Pot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M91,274L208,274L193,336Q191,344 182,344H119Q109,344 107,335Z"/>
+    <!-- Pot lip -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M89,257H210Q216,257 216,264V273Q216,280 209,280H91Q84,280 84,273V264Q84,257 89,257Z"/>
+</vector>

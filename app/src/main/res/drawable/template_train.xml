@@ -1,0 +1,99 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Puff of steam -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M63,122C49,122 45,110 52,103Q57,97 65,100Q66,86 80,86Q89,85 96,93Q106,83 118,91C132,101 122,116 111,116Q102,127 88,121Q76,131 63,122Z"/>
+    <!-- Chassis -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M37,240H260L266,253Q266,261 255,261H43Q32,260 32,250Z"/>
+    <!-- Boiler -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M61,184Q66,174 81,174H178L195,235H58Q49,234 49,223V203Q49,190 61,184Z"/>
+    <!-- Front of boiler -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M61,182Q53,192 53,207V225Q54,234 62,236H78V177Q68,177 61,182Z"/>
+    <!-- Chimney -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M69,177L66,151Q56,148 57,137H93Q95,147 86,151L87,176Z"/>
+    <!-- Steam dome -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M113,174V162C113,145 137,144 139,161V174Z"/>
+    <!-- Driver's cab -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M164,144H238L243,240H166Z"/>
+    <!-- Cab roof -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M162,132H243Q250,132 250,139V143Q250,150 243,150H162Q155,150 155,143V139Q155,132 162,132Z"/>
+    <!-- Cab window -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M187,159H215Q222,159 222,166V194Q222,201 215,201H187Q180,201 180,194V166Q180,159 187,159Z"/>
+    <!-- Cab door panel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M182,213H223Q228,213 228,218V226Q228,231 223,231H182Q177,231 177,226V218Q177,213 182,213Z"/>
+    <!-- Running board -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M43,232H250Q254,232 254,236V241Q254,245 250,245H43Q39,245 39,241V236Q39,232 43,232Z"/>
+    <!-- Cowcatcher -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M47,241L55,253L32,269H17Z"/>
+    <!-- Leading wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M49,263a15,15 0,1 0,30,0a15,15 0,1 0,-30,0Z"/>
+    <!-- Front driving wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M96,257a27,27 0,1 0,54,0a27,27 0,1 0,-54,0Z"/>
+    <!-- Rear driving wheel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M181,257a27,27 0,1 0,54,0a27,27 0,1 0,-54,0Z"/>
+    <!-- Front hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M113,257a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"/>
+    <!-- Rear hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M198,257a10,10 0,1 0,20,0a10,10 0,1 0,-20,0Z"/>
+    <!-- Coupling rod -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M126,262L205,259Q211,259 211,264Q211,268 205,268L126,272Q120,273 119,268Q118,263 126,262Z"/>
+    <!-- Rail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M27,286H269Q275,286 275,292Q275,298 269,298H27Q21,298 21,292Q21,286 27,286Z"/>
+</vector>

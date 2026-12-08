@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Small moon -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M52,103a17,17 0,1 0,34,0a17,17 0,1 0,-34,0Z"/>
+    <!-- Four pointed star -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M222,273Q227,290 244,296Q228,301 222,320Q216,302 200,296Q216,290 222,273Z"/>
+    <group android:rotation="-18" android:pivotX="150" android:pivotY="203">
+        <!-- Far side of the ring -->
+        <path android:fillColor="@android:color/transparent"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M26,202C26,183 85,169 150,169C216,169 274,183 274,202"/>
+        <!-- Planet -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M81,200a69,69 0,1 0,138,0a69,69 0,1 0,-138,0Z"/>
+        <!-- Near side of the ring -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M26,202C46,214 92,218 150,218C210,218 254,213 274,202C271,224 220,239 150,239C81,239 30,224 26,202Z"/>
+    </group>
+</vector>

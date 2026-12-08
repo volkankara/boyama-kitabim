@@ -1,0 +1,96 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Life support pack -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M81,181Q72,181 71,193L72,240Q73,250 85,251H186Q203,254 207,242L206,193Q205,181 193,181Z"/>
+    <!-- Raised left sleeve -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M108,190Q93,180 84,161L76,147L58,157Q64,190 82,207Q95,220 112,214Z"/>
+    <!-- Waving glove -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M68,159C55,157 45,145 44,133Q42,118 48,114Q53,109 59,117L65,127Q62,107 69,105Q79,103 81,119L83,130Q88,124 93,127C101,135 88,151 82,157Z"/>
+    <!-- Glove cuff -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M55,155L77,144L85,156L61,171Z"/>
+    <!-- Right sleeve -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M189,186Q215,183 230,208L241,227L222,241Q211,221 190,215Z"/>
+    <!-- Right mitten -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M229,218Q243,215 251,226Q265,242 256,251Q252,255 245,250Q243,261 235,258Q218,249 217,237Z"/>
+    <!-- Trousers -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M111,226H178L186,275L183,303L152,302L149,265L142,265L136,303L103,301L102,272Z"/>
+    <!-- Left boot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M102,284Q117,289 139,285L138,309Q134,320 113,320H90Q78,319 83,309Q88,300 101,299Z"/>
+    <!-- Right boot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M153,287Q166,288 184,283L189,298Q208,300 212,310Q216,319 203,320H166Q153,319 153,310Z"/>
+    <!-- Suit torso -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M109,175Q145,163 181,176Q193,184 192,206L187,238Q184,248 174,249H112Q101,248 99,238L97,199Q97,184 109,175Z"/>
+    <!-- Waist belt -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M101,231Q141,238 189,231L187,244Q185,251 176,251H112Q103,250 101,245Z"/>
+    <!-- Chest controls -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M126,195H163Q170,195 170,202V217Q170,224 163,224H126Q119,224 119,217V202Q119,195 126,195Z"/>
+    <!-- Suit button -->
+    <path android:fillColor="#000000"
+        android:pathData="M151,209a5,5 0,1 0,10,0a5,5 0,1 0,-10,0Z"/>
+    <!-- Helmet collar -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M99,174Q146,184 190,172L191,182Q191,189 182,191Q140,199 104,189Q96,187 99,174Z"/>
+    <!-- Helmet -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M145,61C181,61 209,81 214,113C219,143 205,170 184,180Q149,195 114,184C88,178 72,156 74,127C76,90 102,64 135,61Z"/>
+    <!-- Visor -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M103,103C124,85 171,81 188,103C203,122 197,148 180,160C161,173 127,176 108,162C87,146 86,121 103,103Z"/>
+    <!-- Visor reflection -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M105,121Q109,102 129,100Q137,100 134,107Q132,111 123,113Q116,116 112,124Q106,132 105,121Z"/>
+    <!-- Left eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M132.8,132a3.2,4.7 0,1 0,6.4,0a3.2,4.7 0,1 0,-6.4,0Z"/>
+    <!-- Right eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M160.8,129a3.2,4.7 0,1 0,6.4,0a3.2,4.7 0,1 0,-6.4,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M141,144Q151,151 161,141Q160,152 151,154Q143,153 141,144Z"/>
+</vector>

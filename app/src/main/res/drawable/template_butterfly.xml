@@ -1,0 +1,93 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <group android:name="leftWings">
+        <!-- Upper wing -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M143,186C129,142 93,92 52,89C28,87 22,109 28,140C34,174 68,215 108,222Q129,225 146,210Z"/>
+        <!-- Lower wing -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M145,207C123,190 90,196 68,216C43,240 36,284 54,301C71,318 95,304 109,289Q137,262 148,228Z"/>
+        <!-- Upper wing panel -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M117,173C106,150 82,123 60,119Q46,117 49,133C54,158 80,180 105,184Q122,188 117,173Z"/>
+        <!-- Upper wing spot -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M61,180a7,8 0,1 0,14,0a7,8 0,1 0,-14,0Z"/>
+        <!-- Lower wing panel -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M119,223C101,213 77,230 68,250Q60,267 74,272C93,278 113,255 121,234Q124,227 119,223Z"/>
+        <!-- Lower wing spot -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M62,289a7,7 0,1 0,14,0a7,7 0,1 0,-14,0Z"/>
+    </group>
+    <group android:name="rightWings" android:pivotX="150" android:scaleX="-1">
+        <!-- Upper wing -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M143,186C129,142 93,92 52,89C28,87 22,109 28,140C34,174 68,215 108,222Q129,225 146,210Z"/>
+        <!-- Lower wing -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M145,207C123,190 90,196 68,216C43,240 36,284 54,301C71,318 95,304 109,289Q137,262 148,228Z"/>
+        <!-- Upper wing panel -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M117,173C106,150 82,123 60,119Q46,117 49,133C54,158 80,180 105,184Q122,188 117,173Z"/>
+        <!-- Upper wing spot -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M61,180a7,8 0,1 0,14,0a7,8 0,1 0,-14,0Z"/>
+        <!-- Lower wing panel -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M119,223C101,213 77,230 68,250Q60,267 74,272C93,278 113,255 121,234Q124,227 119,223Z"/>
+        <!-- Lower wing spot -->
+        <path android:fillColor="#FFFFFF"
+            android:strokeColor="#000000" android:strokeWidth="3.6"
+            android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M62,289a7,7 0,1 0,14,0a7,7 0,1 0,-14,0Z"/>
+    </group>
+    <!-- Left antenna -->
+    <path android:fillColor="#000000"
+        android:pathData="M146,164Q139,138 124,129C115,131 111,122 117,118Q124,113 128,121Q145,137 150,162Z"/>
+    <!-- Right antenna -->
+    <path android:fillColor="#000000"
+        android:pathData="M154,164Q163,139 176,129C185,131 189,122 183,118Q176,113 172,121Q154,137 150,162Z"/>
+    <!-- Body -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M150,177C164,177 168,198 165,222C161,246 154,261 150,264C141,258 135,231 134,214C132,194 137,179 150,177Z"/>
+    <!-- Head -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M133,169a17,16 0,1 0,34,0a17,16 0,1 0,-34,0Z"/>
+    <!-- Left eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M141.6,167a2.4,3 0,1 0,4.8,0a2.4,3 0,1 0,-4.8,0Z"/>
+    <!-- Right eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M153.6,167a2.4,3 0,1 0,4.8,0a2.4,3 0,1 0,-4.8,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M145,173Q150,177 155,173Q152,182 145,175Z"/>
+</vector>

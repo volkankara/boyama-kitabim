@@ -1,0 +1,34 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Basket -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M112,285H187L179,323Q177,332 166,332H135Q124,332 122,323Z"/>
+    <!-- Basket rim -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M115,278H184Q190,278 190,285V292Q190,297 183,297H117Q110,297 110,290V285Q110,279 115,278Z"/>
+    <!-- Suspension ropes -->
+    <path android:fillColor="@android:color/transparent"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M120,234L124,279 M179,234L176,279"/>
+    <!-- Balloon envelope -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M150,63C202,63 242,97 242,145C242,178 226,194 206,214L182,240Q175,247 164,247H137Q126,247 118,240L95,214C73,193 58,174 58,145C58,97 98,63 150,63Z"/>
+    <!-- Envelope panels -->
+    <path android:fillColor="@android:color/transparent"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M150,63C117,79 101,116 107,157C112,188 124,212 137,247 M150,63C183,79 199,116 193,157C188,188 176,212 164,247"/>
+    <!-- Balloon skirt -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M118,236Q151,245 182,236L177,250Q174,255 167,255H134Q127,255 124,249Z"/>
+</vector>

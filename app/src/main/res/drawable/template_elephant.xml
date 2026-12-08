@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp" android:viewportWidth="300" android:viewportHeight="400">
+    <group android:translateX="150" android:translateY="201" android:scaleX="1.43" android:scaleY="1.43">
+        <group android:translateX="-100" android:translateY="-80">
+            <path android:fillColor="#FFFFFF" android:strokeColor="#000000" android:strokeWidth="2.448"
+                android:strokeLineJoin="round" android:strokeLineCap="round"
+                android:pathData="M59,65Q38,67 32,86Q27,101 35,109Q38,111 39,104L42,89Q46,82 59,83Z"/>
+            <path android:fillColor="#FFFFFF" android:strokeColor="#000000" android:strokeWidth="2.448"
+                android:strokeLineJoin="round" android:strokeLineCap="round"
+                android:pathData="M46,79C46,54 66,41 98,40C126,38 145,56 148,81Q155,100 145,114L143,140Q140,145 129,144L121,141L119,119Q104,125 87,120L83,141Q74,146 63,142L62,123Q44,111 46,79Z"/>
+            <path android:fillColor="#FFFFFF" android:strokeColor="#000000" android:strokeWidth="2.448"
+                android:strokeLineJoin="round" android:strokeLineCap="round"
+                android:pathData="M115,54C122,32 151,31 166,43Q182,56 179,76Q177,90 176,99Q175,111 185,104Q193,96 194,103C196,122 170,135 160,119Q154,108 155,91Q141,97 125,86Z"/>
+            <path android:fillColor="#FFFFFF" android:strokeColor="#000000" android:strokeWidth="2.448"
+                android:strokeLineJoin="round" android:strokeLineCap="round"
+                android:pathData="M130,48C111,39 96,52 98,71Q100,93 116,98Q132,93 137,68Q141,53 130,48Z"/>
+            <path android:fillColor="#000000"
+                android:pathData="M161.6,62a3.4,3.808 0,1 0,6.8,0a3.4,3.808 0,1 0,-6.8,0Z"/>
+            <group android:translateX="153" android:translateY="81" android:scaleX="0.65" android:scaleY="0.65">
+                <path android:fillColor="#000000"
+                    android:pathData="M0,0Q7,7 17,-2Q15,9 7,7Q2,6 0,0Z"/>
+            </group>
+        </group>
+    </group>
+</vector>

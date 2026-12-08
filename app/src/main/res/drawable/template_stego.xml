@@ -1,0 +1,80 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Tail spikes -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M38,217Q26,202 24,184Q24,178 28,183L52,210Z M52,218Q39,190 44,173Q45,169 48,174L64,207Z"/>
+    <!-- First back plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M64,203Q61,189 61,167Q64,164 67,168L87,185Q89,194 82,198Z"/>
+    <!-- Second back plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M83,187Q80,173 89,143Q92,140 95,144L113,169Q115,178 108,182Z"/>
+    <!-- Tall back plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M107,176Q104,162 125,117Q128,114 131,118L148,164Q150,173 143,177Z"/>
+    <!-- Diamond back plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M140,172Q137,158 168,113Q171,110 174,114L183,172Q185,181 178,185Z"/>
+    <!-- Last tall plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M177,181Q174,167 205,140Q208,137 211,141L210,190Q212,199 205,203Z"/>
+    <!-- Small back plate -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M204,197Q201,183 233,171Q236,168 239,172L231,208Q233,217 226,221Z"/>
+    <!-- Far legs -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M92,246L111,247L116,280Q116,289 109,291H96Q89,289 90,283Z M176,244L194,246L207,278Q211,288 202,289H187Q181,289 179,281Z"/>
+    <!-- Body, tail and legs -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M28,209C52,224 68,200 87,181C108,160 149,158 175,170C202,181 209,206 227,209Q242,208 251,217L251,244Q236,263 208,254Q198,255 193,262L190,294Q188,301 181,301H163Q155,300 157,291L159,263Q135,272 115,262L108,291Q107,300 98,301H78Q69,301 74,291L81,262Q83,253 79,245C57,250 33,237 22,218Q14,203 28,209Z"/>
+    <!-- Head -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M212,218C219,202 236,198 246,209Q249,216 262,217C277,218 283,229 278,241C271,255 245,262 227,253Q203,244 212,218Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M231,219a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M239,220a4,5 0,1 0,8,0a4,5 0,1 0,-8,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M244,239Q260,247 272,232Q268,251 252,247Q246,245 244,239Z"/>
+    <!-- Near hide marking -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M100,211C100,196 113,185 126,187C138,192 131,210 118,218Q103,228 100,211Z"/>
+    <!-- Middle hide marking -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M143,203Q146,186 162,184Q176,184 176,196Q175,211 157,217Q141,220 143,203Z"/>
+    <!-- Shoulder marking -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M177,227Q176,212 189,208Q202,206 204,218Q205,231 191,236Q179,239 177,227Z"/>
+</vector>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Boyama Sunucusu</string>
+    <string name="title">Boyama Sunucusu</string>
+    <string name="description">Yetişkin olarak hazırladığın bir boyama sayfasını seç. Çocuk, aynı telefonda Boyama Kitabım → Hazır boyamalar → Sunucudaki çizimi boya yoluyla açabilir.</string>
+    <string name="image_picker">Çizim seç</string>
+    <string name="replace">Başka çizim seç</string>
+    <string name="remove">Çizimi kaldır</string>
+    <string name="page_ready">Boyamaya hazır</string>
+    <string name="empty">Henüz çizim seçilmedi</string>
+    <string name="busy">Çizim hazırlanıyor…</string>
+    <string name="import_error">Çizim açılamadı. PNG, JPEG veya WebP biçiminde, 32 MB’tan küçük bir resim seç.</string>
+    <string name="host_error">Telefon sunucusu başlatılamadı. Tekrar dene.</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="remove_error">Çizim kaldırılamadı. Tekrar dene.</string>
+    <string name="prompt_copy">Boyama tarifini kopyala</string>
+    <string name="prompt_label">Boyama sayfası tarifi</string>
+    <string name="gemini_prepare">Gemini ile çizim hazırla</string>
+    <string name="gemini_help">Bir fotoğraf seçtiğinde Gemini açılır. Tarifi kontrol edip kendin gönder. Tarif görünmezse panodan yapıştır. Çıkan resmi Boyama Sunucusu ile paylaşabilir veya indirip buradan seçebilirsin. Gemini internet kullanır.</string>
+    <string name="gemini_unavailable">Gemini bu telefonda fotoğraf paylaşımını açamadı.</string>
+    <string name="share_title">Paylaşılan çizim boyamaya açılsın mı?</string>
+    <string name="share_body">Bu görsel Boyama Kitabım’da kullanılacak. Önceden seçilmiş bir çizim varsa onun yerini alacak.</string>
+    <string name="share_accept">Çizimi kullan</string>
+    <string name="share_cancel">Vazgeç</string>
+    <string name="prompt_copied">Boyama tarifi kopyalandı</string>
+    <string name="prompt">Bu fotoğraftaki kişiyi 4–8 yaş için bir boyama kitabı karakteri olarak çiz. Gözlerin biçimini, bakış yönünü, gülümsemesini, yüz şeklini, saçını, varsa gözlüğünü, kıyafetini ve pozunu koru. Başı ve gözleri hafifçe büyüt. Beyaz zemin üzerine pürüzsüz siyah konturlar çiz. Saç ve giysiyi az sayıda büyük, kapalı boyama alanına ayır. Gölge, doku, tarama, yazı veya çerçeve ekleme. Karakteri kenarlarda beyaz boşluk kalacak şekilde dikey 3:4 tuvale ortala.</string>
+</resources>

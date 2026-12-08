@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Rain cloud -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M62,207C38,207 27,192 30,173C32,159 44,151 58,151C57,129 73,111 95,111Q106,111 115,116C123,91 147,81 171,86C197,90 210,111 209,131C231,122 251,133 256,150C275,153 281,171 275,187Q269,207 246,207Z"/>
+    <!-- Left eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M112.6,164a5.4,7 0,1 0,10.8,0a5.4,7 0,1 0,-10.8,0Z"/>
+    <!-- Right eye -->
+    <path android:fillColor="#000000"
+        android:pathData="M168.6,164a5.4,7 0,1 0,10.8,0a5.4,7 0,1 0,-10.8,0Z"/>
+    <!-- Smiling mouth -->
+    <path android:fillColor="#000000"
+        android:pathData="M133,176Q146,189 161,175Q158,190 147,191Q137,191 133,176Z"/>
+    <!-- Left raindrop -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M65,224.8C62.1,231.5 49.6,243 51.6,253.6C53.5,269.9 77.5,269.9 79.4,252.6Q80.4,244 65,224.8Z"/>
+    <!-- Lower left raindrop -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M118,265.1C114.8,272.4 101.2,285 103.3,296.6C105.4,314.4 131.7,314.4 133.8,295.5Q134.8,286.1 118,265.1Z"/>
+    <!-- Middle raindrop -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M171,222.3C168.4,228.4 156.9,239 158.7,248.7C160.4,263.6 182.4,263.6 184.2,247.8Q185.1,239.9 171,222.3Z"/>
+    <!-- Right raindrop -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M222,253.5C218.6,261.4 203.9,275 206.2,287.4C208.4,306.6 236.7,306.6 238.9,286.3Q240.1,276.1 222,253.5Z"/>
+</vector>

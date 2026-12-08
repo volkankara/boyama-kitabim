@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+.idea/
+**/build/
+/outputs/
+local.properties
+/server/connection.properties
+__pycache__/
+*.iml
+*.hprof

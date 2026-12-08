@@ -1,0 +1,5 @@
+AnimeGANv3 — Asher Chan. Portrait Inference, Ghibli c1 e299 (ONNX).
+This repo is made freely available to academic and non-academic entities for non-commercial purposes such as academic research, teaching, scientific publications. Permission is granted to use the AnimeGANv3 given that you agree to my license terms. Regarding the request for commercial use, please contact us via email to help you obtain the authorization letter.
+https://github.com/TachibanaYoshino/AnimeGANv3#scroll-license
+https://github.com/TachibanaYoshino/AnimeGANv3_Portrait_Inference/releases/download/1.0/AnimeGANv3_large_Ghibli_c1_e299.onnx
+SHA-256 ad950eabe2a556424b1cacf0f4b7847777ea44033482e673771da878054c1e37

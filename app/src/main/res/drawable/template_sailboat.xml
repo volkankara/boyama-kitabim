@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Flag -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M152,84Q169,79 191,92Q173,99 152,103Z"/>
+    <!-- Mast -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M146,84Q150,79 154,84L155,260H145Z"/>
+    <!-- Full mainsail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M143,100C123,143 85,197 49,222Q86,215 143,231Z"/>
+    <!-- Triangular foresail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M158,120L239,224Q193,214 158,234Z"/>
+    <!-- Hull -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M34,245Q112,258 153,251Q210,250 263,231C256,256 240,271 219,284Q201,295 182,298L90,297Q53,280 34,245Z"/>
+    <!-- Stripe on the hull -->
+    <path android:fillColor="@android:color/transparent"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M48,265Q143,286 250,256"/>
+    <!-- Gentle wave -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M35,306C57,316 78,314 98,303Q123,319 150,304Q176,319 202,304Q232,314 263,298C232,328 193,328 169,320Q145,334 119,321Q71,335 35,311Z"/>
+</vector>

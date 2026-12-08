@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Far ear -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M114,163C89,138 60,104 59,76C58,61 70,61 81,71C106,95 122,121 131,152Z"/>
+    <!-- Tail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M199,256a23,23 0,1 0,46,0a23,23 0,1 0,-46,0Z"/>
+    <!-- Seated body -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M122,196C138,179 169,178 189,192C219,211 232,249 218,278Q213,288 211,298Q213,311 197,314H119C97,315 92,303 99,287Q105,274 103,254Q99,218 122,196Z"/>
+    <!-- Near ear and head -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M90,144C91,120 92,80 102,65C109,54 118,58 123,72C130,93 125,122 123,138C153,140 170,157 173,179C177,208 153,230 118,231C89,233 66,225 58,210C46,207 43,197 49,190Q54,183 65,181Q68,157 90,144Z"/>
+    <!-- Inside the upright ear -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M106,80C119,88 115,119 109,134Q105,141 101,136Q97,110 101,88Q103,81 106,80Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M83,178a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M87,179a4,5 0,1 0,8,0a4,5 0,1 0,-8,0Z"/>
+    <!-- Nose -->
+    <path android:fillColor="#000000"
+        android:pathData="M54,189Q61,185 65,190Q65,196 59,198Q55,196 54,189Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M65,205Q78,212 88,201Q85,217 72,212Q67,211 65,205Z"/>
+    <!-- Hind paw -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M164,268C185,258 206,269 205,283C204,296 194,305 182,310Q167,318 143,312Q131,308 136,300C141,293 152,292 157,291Q154,276 164,268Z"/>
+    <!-- Front paw -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M107,266Q117,261 122,273Q126,285 125,296Q124,309 112,311Q99,313 97,305Q95,299 103,292Q100,273 107,266Z"/>
+</vector>

@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Rear feet -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M84,251Q82,277 71,287Q62,303 79,304Q103,306 116,268L150,266Q158,296 170,298Q187,300 187,286L180,254Z"/>
+    <!-- Tail -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M82,226Q53,237 25,217Q28,246 71,254Z"/>
+    <!-- Head, neck and belly -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M68,236Q112,230 163,236Q189,234 194,207C199,176 203,159 222,148C241,136 267,143 274,163C279,178 278,199 261,210Q250,219 227,221Q216,226 208,247Q201,270 168,274L107,274Q76,272 61,253Z"/>
+    <!-- Back foot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M100,256Q107,270 104,286Q103,301 89,308Q78,313 70,304Q66,299 72,292Q82,279 80,258Z"/>
+    <!-- Front foot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M178,257Q182,283 197,294Q210,304 201,314Q191,324 178,316Q158,301 150,266Z"/>
+    <!-- Domed shell -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M45,230C48,184 72,133 122,126C169,119 202,157 213,217Q189,245 133,251Q84,256 45,239Z"/>
+    <!-- Shell scutes -->
+    <path android:fillColor="@android:color/transparent"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M86,144Q94,147 108,160L106,186L80,204Q62,198 52,194 M108,160L139,151L158,166L160,189L140,206L106,186 M139,151L146,127 M158,166L187,157 M160,189L197,204L212,203 M197,204L193,233 M140,206L144,248 M80,204L78,247"/>
+    <!-- Shell rim -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M43,227Q122,263 209,216Q219,211 221,220Q224,228 213,233Q130,279 45,245Q35,241 35,235Q35,227 43,227Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M240,168a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M245,169a4,4 0,1 0,8,0a4,4 0,1 0,-8,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M247,193Q260,202 271,184Q268,207 251,200Q248,198 247,193Z"/>
+</vector>

@@ -1,0 +1,94 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Rear mudguard -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M22,235C25,203 52,182 83,184C104,185 122,193 133,211L122,220Q103,202 82,202Q49,200 35,236Z"/>
+    <!-- Chassis -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M64,216H194L249,234L246,257L227,260H96L76,249Z"/>
+    <!-- Driver's cab -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M74,197L84,126Q86,115 97,114L139,115Q146,115 149,125L165,193L156,220H109Z"/>
+    <!-- Back window -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M90,181L98,131H111L111,179Z"/>
+    <!-- Cab window -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M121,131H136L148,177H121Z"/>
+    <!-- Cab roof -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M85,104H149Q155,104 155,110V114Q155,120 149,120H85Q79,120 79,114V110Q79,104 85,104Z"/>
+    <!-- Exhaust stack -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M181,189V146Q181,140 187,139L195,137L198,146L193,149V189Z"/>
+    <!-- Engine hood -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M145,187Q152,181 167,181L226,186Q239,188 240,199L241,227H144Z"/>
+    <!-- Engine panel -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M166,193H197Q202,193 202,198V211Q202,216 197,216H166Q161,216 161,211V198Q161,193 166,193Z"/>
+    <!-- Headlight -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M228,193H239Q244,193 244,198V203Q244,208 239,208H228Q223,208 223,203V198Q223,193 228,193Z"/>
+    <!-- Footstep -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M119,223H160L155,235H118Z"/>
+    <!-- Large rear tyre -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M34,244a46,46 0,1 0,92,0a46,46 0,1 0,-92,0Z"/>
+    <!-- Rear rim -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M50,244a30,30 0,1 0,60,0a30,30 0,1 0,-60,0Z"/>
+    <!-- Rear hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M68,244a12,12 0,1 0,24,0a12,12 0,1 0,-24,0Z"/>
+    <!-- Front tyre -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M188,251a32,32 0,1 0,64,0a32,32 0,1 0,-64,0Z"/>
+    <!-- Front rim -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M201,251a19,19 0,1 0,38,0a19,19 0,1 0,-38,0Z"/>
+    <!-- Front hub -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M213,251a7,7 0,1 0,14,0a7,7 0,1 0,-14,0Z"/>
+    <!-- Front mudguard -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M184,233Q203,205 228,212Q249,215 259,232L251,238Q240,223 226,221Q204,216 192,239Z"/>
+</vector>

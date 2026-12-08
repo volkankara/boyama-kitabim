@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Boyama.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/book_cover</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_book</item>
+        <item name="postSplashScreenTheme">@android:style/Theme.Material.Light.NoActionBar</item>
+    </style>
+</resources>

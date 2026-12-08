@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Ground -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M46,329Q55,310 87,311Q104,293 132,303Q161,298 180,309Q218,297 233,313Q254,312 264,327Q268,334 258,335H53Q42,335 46,329Z"/>
+    <!-- Trunk and branches -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M114,325Q132,303 132,268L130,228L93,199L102,187L140,209L146,177L161,179L165,219L199,191L209,201L170,243Q165,291 187,316Q193,325 184,326Z"/>
+    <!-- Leaf canopy -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M48,173C30,147 40,121 62,112C57,86 83,68 107,77C120,50 154,46 175,66C200,49 228,68 230,88C254,87 273,106 266,131C290,147 280,182 256,188C254,214 227,230 205,217C185,239 158,234 145,218C123,241 98,230 87,216C60,229 38,206 45,184Q40,180 48,173Z"/>
+    <!-- Apple at left -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M79.0,134.6C63.8,125.0 59.0,137.8 63.0,149.0Q67.8,163.4 79.0,157.0Q89.4,162.6 95.0,148.2C99.8,135.4 92.6,125.8 79.0,134.6Z"/>
+    <!-- Apple at left stem -->
+    <path android:fillColor="#000000"
+        android:pathData="M78.2,136.2Q73.4,124.2 80.6,121.0Q83.0,121.0 83.0,124.2Q79.8,129.8 80.6,135.4Z"/>
+    <!-- Apple at top -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M147.0,89.9C132.6,80.8 128.0,93.0 131.8,103.6Q136.4,117.3 147.0,111.2Q156.9,116.5 162.2,102.8C166.8,90.7 159.9,81.6 147.0,89.9Z"/>
+    <!-- Apple at top stem -->
+    <path android:fillColor="#000000"
+        android:pathData="M146.2,91.4Q141.7,80.0 148.5,77.0Q150.8,77.0 150.8,80.0Q147.8,85.4 148.5,90.7Z"/>
+    <!-- Apple at right -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M215.0,123.9C198.1,113.2 192.8,127.4 197.2,139.9Q202.5,155.9 215.0,148.8Q226.6,155.0 232.8,139.0C238.1,124.8 230.1,114.1 215.0,123.9Z"/>
+    <!-- Apple at right stem -->
+    <path android:fillColor="#000000"
+        android:pathData="M214.1,125.7Q208.8,112.3 216.8,108.8Q219.4,108.8 219.4,112.3Q215.9,118.5 216.8,124.8Z"/>
+    <!-- Lower apple -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M157.0,172.8C139.9,162.0 134.5,176.4 139.0,189.0Q144.4,205.2 157.0,198.0Q168.7,204.3 175.0,188.1C180.4,173.7 172.3,162.9 157.0,172.8Z"/>
+    <!-- Lower apple stem -->
+    <path android:fillColor="#000000"
+        android:pathData="M156.1,174.6Q150.7,161.1 158.8,157.5Q161.5,157.5 161.5,161.1Q157.9,167.4 158.8,173.7Z"/>
+    <!-- Lower left leaf -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M99,191Q97,171 114,162Q125,183 103,196Z"/>
+    <!-- Upper leaf -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M175,126Q186,110 202,110Q199,132 179,136Z"/>
+    <!-- Leaf on the ground -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M210,287Q218,267 239,268Q240,286 217,293Z"/>
+</vector>

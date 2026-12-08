@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Baby dinosaur -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M93,231C91,212 95,186 102,170C90,151 91,133 101,119C113,102 142,97 161,104C175,108 184,118 188,131Q192,139 210,141C227,142 236,152 233,165C230,180 214,190 193,189Q173,188 166,198Q162,206 178,217L190,247L110,261Z"/>
+    <!-- Shell on the head -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M89,126C85,105 98,85 121,80C139,77 157,84 166,99L154,96L146,110L132,101L118,117L107,110L100,124Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M150,138a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M158,139a4,5 0,1 0,8,0a4,5 0,1 0,-8,0Z"/>
+    <!-- Nostril -->
+    <path android:fillColor="#000000"
+        android:pathData="M214.1,153a2.9,2.6 0,1 0,5.8,0a2.9,2.6 0,1 0,-5.8,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M185,168Q202,178 217,162Q213,185 192,176Q186,174 185,168Z"/>
+    <!-- Cracked egg -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M69,211Q68,208 71,208L91,222L103,204L127,231L151,207L171,232L195,209L209,223L232,209C239,245 225,288 202,308C178,330 127,334 99,312C73,292 61,252 69,211Z"/>
+    <!-- Left eggshell spot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M91,250C103,241 116,250 115,263C114,275 100,282 92,274Q82,264 91,250Z"/>
+    <!-- Right eggshell spot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M165,277C173,261 194,259 200,271C207,284 196,299 180,301Q160,302 165,277Z"/>
+    <!-- Little forefoot -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M107,199Q112,190 123,192Q135,195 134,204L129,216Q124,225 115,221Q104,216 107,199Z"/>
+</vector>

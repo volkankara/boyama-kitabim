@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="192dp"
+    android:viewportWidth="300" android:viewportHeight="400">
+    <!-- Far legs -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M78,246Q73,268 64,287L64,302Q64,309 72,309H86Q94,309 93,301L95,282L108,258Z M177,252L190,260L197,286L198,305Q198,312 190,312H176Q168,312 167,302L161,274Z"/>
+    <!-- Body, tail and near legs -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M175,183C152,158 112,153 83,172C66,181 55,192 45,188Q31,185 22,168C16,158 12,168 15,180C19,208 39,227 62,234Q68,250 66,268L53,306Q49,317 60,318H82Q88,318 91,310L105,277Q127,282 143,277Q152,282 152,298L151,318Q151,324 158,324H181Q189,324 188,315L185,294Q182,275 193,259L209,218Z"/>
+    <!-- Back markings -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M75,183Q83,174 93,171Q98,186 89,199Q81,209 74,201Q71,194 75,183Z M107,164Q117,161 127,162Q129,178 121,188Q112,197 106,187Q101,178 107,164Z"/>
+    <!-- Frill -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M176,225C154,219 144,207 146,193C136,187 133,177 139,166C130,155 132,143 142,137C138,123 147,111 159,113C163,98 174,93 185,100C194,89 207,92 214,102C228,96 240,104 239,118C253,119 258,131 251,144C259,156 250,171 239,179L212,211Z"/>
+    <!-- Far brow horn -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M208,148Q215,129 244,96Q250,91 250,99Q246,128 234,157Z"/>
+    <!-- Face and jaw -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M171,174C172,150 188,135 207,136Q229,136 237,157Q243,176 254,185C264,191 274,194 277,204C282,217 272,232 257,234Q251,253 236,256Q216,259 202,245Q185,236 176,221Q166,198 171,174Z"/>
+    <!-- Near brow horn -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M177,161Q179,140 210,111Q216,107 215,114Q211,138 201,157Q193,169 180,167Z"/>
+    <!-- Nose horn -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M251,188Q257,178 265,162Q269,155 271,164Q276,181 271,198Q259,203 251,193Z"/>
+    <!-- Eye -->
+    <path android:fillColor="#FFFFFF"
+        android:strokeColor="#000000" android:strokeWidth="3.6"
+        android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M206,178a10,13 0,1 0,20,0a10,13 0,1 0,-20,0Z"/>
+    <!-- Pupil -->
+    <path android:fillColor="#000000"
+        android:pathData="M211,179a4,4 0,1 0,8,0a4,4 0,1 0,-8,0Z"/>
+    <!-- Nostril -->
+    <path android:fillColor="#000000"
+        android:pathData="M263.4,212a2.6,2.6 0,1 0,5.2,0a2.6,2.6 0,1 0,-5.2,0Z"/>
+    <!-- Smile -->
+    <path android:fillColor="#000000"
+        android:pathData="M221,221Q239,236 255,218Q252,242 229,231Q223,228 221,221Z"/>
+</vector>
