@@ -138,7 +138,7 @@ private fun GalleryButton(onClick: () -> Unit, busy: Boolean) {
 }
 
 @Composable
-private fun PhotoNotice(message: Int?) {
+internal fun PhotoNotice(message: Int?) {
     if (message == null) return
     Surface(modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         shape = MaterialTheme.shapes.medium, color = Color.Black.copy(alpha = .8f)) {

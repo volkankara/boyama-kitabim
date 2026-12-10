@@ -31,12 +31,31 @@ internal fun ConversionScreen(
     model: ConversionViewModel,
     photo: File,
     fromGallery: Boolean,
+    replacing: Boolean,
+    @StringRes notice: Int?,
+    onContinue: () -> Unit,
+    onNewPhoto: () -> Unit,
+    onBack: () -> Unit,
+) {
+    Box(Modifier.fillMaxSize()) {
+        ConversionContent(model, photo, fromGallery, replacing, onContinue, onNewPhoto, onBack)
+        Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(16.dp)) { PhotoNotice(notice) }
+    }
+}
+
+@Composable
+private fun ConversionContent(
+    model: ConversionViewModel,
+    photo: File,
+    fromGallery: Boolean,
+    replacing: Boolean,
     onContinue: () -> Unit,
     onNewPhoto: () -> Unit,
     onBack: () -> Unit,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
-    val result = state
+    // While a replacement photo is being imported the outgoing result must not be actionable.
+    val result = if (replacing) ConversionState.Loading else state
     if (result is ConversionState.Ready) {
         var inspect by rememberSaveable(photo.path) { mutableStateOf(false) }
         val drawing = rememberPhotoBitmap(result.file, model::resultUnavailable)

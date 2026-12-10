@@ -33,6 +33,25 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+/** Serves the gallery picks of the replacement tests: a real photo, a stalled read, or a failure. */
+class TestPhotos : android.content.ContentProvider() {
+    override fun onCreate() = true
+    override fun openFile(uri: android.net.Uri, mode: String): android.os.ParcelFileDescriptor = when (uri.lastPathSegment) {
+        "good" -> android.os.ParcelFileDescriptor.open(file!!, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+        "stalled" -> { release.await(30, java.util.concurrent.TimeUnit.SECONDS); throw java.io.FileNotFoundException(uri.toString()) }
+        else -> throw java.io.FileNotFoundException(uri.toString())
+    }
+    override fun query(u: android.net.Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?): android.database.Cursor? = null
+    override fun getType(uri: android.net.Uri): String? = null
+    override fun insert(uri: android.net.Uri, values: android.content.ContentValues?): android.net.Uri? = null
+    override fun delete(uri: android.net.Uri, s: String?, a: Array<String>?) = 0
+    override fun update(uri: android.net.Uri, v: android.content.ContentValues?, s: String?, a: Array<String>?) = 0
+    companion object {
+        var file: File? = null
+        var release = java.util.concurrent.CountDownLatch(1)
+    }
+}
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [26, 35], qualifiers = "tr-rTR")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -245,5 +264,49 @@ class BookNavigationTest {
         awaitEnabled(R.string.open_settings)
         assertFalse(replacement.exists())
         label(R.string.open_coloring).assertDoesNotExist()
+    }
+
+    private fun importGalleryPhoto(name: String) {
+        val book = ViewModelProvider(compose.activity)[BookViewModel::class.java]
+        compose.runOnIdle { book.importPhoto(android.net.Uri.parse("content://test.photos/$name")) }
+    }
+
+    private fun startFromGalleryPhoto(): BookViewModel {
+        val jpeg = File(compose.activity.cacheDir, "pick.jpg")
+        val bitmap = Bitmap.createBitmap(40, 25, Bitmap.Config.ARGB_8888)
+        try { jpeg.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it)) } } finally { bitmap.recycle() }
+        TestPhotos.file = jpeg
+        org.robolectric.Robolectric.setupContentProvider(TestPhotos::class.java, "test.photos")
+        importGalleryPhoto("good")
+        awaitEnabled(R.string.open_coloring)
+        val drawing = hasContentDescription(compose.activity.getString(R.string.line_art))
+        compose.waitUntil(10_000) { compose.onAllNodes(drawing).fetchSemanticsNodes().isNotEmpty() }
+        return ViewModelProvider(compose.activity)[BookViewModel::class.java]
+    }
+
+    @Test
+    fun resultCannotBeUsedWhileAReplacementPhotoIsImported() {
+        val book = startFromGalleryPhoto()
+        val old = checkNotNull(book.camera.value.photo)
+        TestPhotos.release = java.util.concurrent.CountDownLatch(1)
+        importGalleryPhoto("stalled")
+        val loading = hasText(compose.activity.getString(R.string.conversion_loading))
+        compose.waitUntil(10_000) { compose.onAllNodes(loading).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(book.camera.value.capturing)
+        label(R.string.open_coloring).assertDoesNotExist()
+        assertTrue(old.isFile)
+        TestPhotos.release.countDown()
+        awaitEnabled(R.string.open_coloring)
+    }
+
+    @Test
+    fun failedReplacementShowsItsMessageAndKeepsTheResult() {
+        val book = startFromGalleryPhoto()
+        val old = checkNotNull(book.camera.value.photo)
+        importGalleryPhoto("missing")
+        val message = hasText(compose.activity.getString(R.string.gallery_import_failed))
+        compose.waitUntil(15_000) { compose.onAllNodes(message).fetchSemanticsNodes().isNotEmpty() }
+        awaitEnabled(R.string.open_coloring)
+        assertEquals(old, book.camera.value.photo)
     }
 }

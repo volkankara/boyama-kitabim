@@ -145,7 +145,8 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                     } catch (_: ActivityNotFoundException) { book.pickerUnavailable() }
                 } else back
                 LaunchedEffect(photo) { model.open(photo) }
-                ConversionScreen(model = model, photo = photo, fromGallery = camera.fromGallery, onBack = back, onNewPhoto = newPhoto,
+                ConversionScreen(model = model, photo = photo, fromGallery = camera.fromGallery,
+                    replacing = camera.capturing, notice = camera.error, onBack = back, onNewPhoto = newPhoto,
                     onContinue = dropUnlessResumed {
                         book.rememberDraft(Routes.COLORING)
                         navigation.navigate(Routes.COLORING)
