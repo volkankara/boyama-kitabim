@@ -271,17 +271,17 @@ Her mesaj tek kısa cümle ve yanında bir simgedir.
 
 Her PR `sila`'dan açılan kısa ömürlü bir branch'te yapılır ve `sila`'ya PR olarak açılır. Play belgesindeki branch düzeni aynen geçerlidir.
 
-1. **`sila/motor-v2-1-sade-ekran`:** Sonuç ekranı §6.1'e göre sadeleşir, fotoğraf onay ekranı kalkar ve kamera kılavuzu çok yüzlü olur (§6.2).
+1. **`motor-v2/1-sade-ekran`:** Sonuç ekranı §6.1'e göre sadeleşir, fotoğraf onay ekranı kalkar ve kamera kılavuzu çok yüzlü olur (§6.2).
    - Eski motorla çalışır: detay sabit "Orta", çizgi film oranı kapalı (doğal sürüm).
    - Hata ekranı kuralı, K11 metni ve K15 test düzeltmesi de bu PR'dadır (§6.7).
    - Hemen fayda sağlar ve motordan bağımsızdır.
-2. **`sila/motor-v2-2-yeni-motor`:**
+2. **`motor-v2/2-yeni-motor`:**
    - Yeni motor, test seti ve kabul testleri eklenir. Karanlık fotoğraf kontrolü (K13), kalabalık fotoğraf ve olumsuz senaryo testleri de bu PR'dadır (§6.7).
    - `ConfiguredConverter` yeni motoru kullanmaya başlar.
    - Eski motor yalnızca karşılaştırma sayfasını üretmek için kodda kalır.
    - Bu PR'ın sonunda Sıla'nın göz kontrolü yapılır (§6.6).
    - **İlk iş** emülatörde süre ölçümüdür (eski motorla göreli). Tutmazsa §6.5'teki sıra izlenir. Gerçek telefon ölçümü bu PR'ın sonunda yapılır.
-3. **`sila/motor-v2-3-eski-motoru-sil`:**
+3. **`motor-v2/3-eski-motoru-sil`:**
    - Eski motor ve testleri silinir.
    - `cartoon.onnx`, `landmarks.tflite` ve gerekmiyorsa `contour.onnx` silinir.
    - `animegan.txt` notu silinir.
