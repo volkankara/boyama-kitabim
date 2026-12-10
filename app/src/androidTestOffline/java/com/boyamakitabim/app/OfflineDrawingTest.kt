@@ -62,14 +62,6 @@ class OfflineDrawingTest {
     private companion object { const val CONVERSION_TIMEOUT = 90_000L }
     private fun waitFor(selector: BySelector, timeout: Long = 25_000): UiObject2 =
         checkNotNull(device.wait(Until.findObject(selector.enabled(true)), timeout)) { "Missing $selector" }
-    // The status-bar camera indicator shifts the layout right after a screen appears and can swallow the first tap.
-    private fun clickUntil(button: BySelector, expected: BySelector, timeout: Long = 25_000) {
-        val deadline = SystemClock.elapsedRealtime() + timeout
-        while (device.wait(Until.hasObject(expected), 1_500) != true) {
-            check(SystemClock.elapsedRealtime() < deadline) { "Missing $expected after clicking $button" }
-            device.findObject(button)?.click()
-        }
-    }
 
     @Test fun portraitsHaveLargeIndependentlyFillableRegions() {
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.INTERNET))
@@ -202,7 +194,8 @@ class OfflineDrawingTest {
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(shot.path, bounds)
                 assertEquals(1536, maxOf(bounds.outWidth, bounds.outHeight))
-                clickUntil(text(R.string.retake), description(R.string.take_photo))
+                waitFor(text(R.string.retake)).click()
+                waitFor(description(R.string.take_photo))
                 assertFalse(shot.exists())
                 val first = portrait(scenario, "astronaut", save = true)
                 val second = portrait(scenario, "grace-hopper", save = false)

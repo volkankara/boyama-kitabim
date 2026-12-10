@@ -16,6 +16,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.lifecycle.compose.dropUnlessStarted
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -127,7 +128,7 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                 val model = viewModel<ConversionViewModel> {
                     ConversionViewModel(createCartoonConverter(context), createSavedStateHandle())
                 }
-                val back = dropUnlessResumed {
+                val back = dropUnlessStarted {
                     model.cancel()
                     book.discardPhoto()
                     navigation.popBackStack(Routes.CAMERA, inclusive = false)
@@ -139,7 +140,7 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                         book.importPhoto(uri)
                     }
                 }
-                val newPhoto = if (camera.fromGallery) dropUnlessResumed {
+                val newPhoto = if (camera.fromGallery) dropUnlessStarted {
                     try {
                         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     } catch (_: ActivityNotFoundException) { book.pickerUnavailable() }
