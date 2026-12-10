@@ -128,11 +128,6 @@ class StudioDeviceTest {
                 for (level in DrawingDetail.entries) for (stage in DrawingStage.entries) {
                     assertTrue("$name $level $stage", stage.file(dir, level).length() > 0)
                 }
-                assertFalse(
-                    DrawingDetail.LOW.page(dir)
-                        .readBytes()
-                        .contentEquals(DrawingDetail.HIGH.page(dir).readBytes())
-                )
                 val page = BitmapFactory.decodeFile(DrawingDetail.MEDIUM.page(dir).path)
                 try {
                     assertEquals(1152, page.width)

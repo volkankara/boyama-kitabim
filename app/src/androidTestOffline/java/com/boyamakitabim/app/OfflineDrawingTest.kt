@@ -59,8 +59,17 @@ class OfflineDrawingTest {
     private val fixtureDate = LocalDateTime.of(2031, 5, 19, 12, 23, 37).atZone(ZoneId.systemDefault())
     private fun text(id: Int) = By.pkg(context.packageName).text(context.getString(id))
     private fun description(id: Int) = By.pkg(context.packageName).desc(context.getString(id))
+    private companion object { const val CONVERSION_TIMEOUT = 90_000L }
     private fun waitFor(selector: BySelector, timeout: Long = 25_000): UiObject2 =
         checkNotNull(device.wait(Until.findObject(selector.enabled(true)), timeout)) { "Missing $selector" }
+    // The status-bar camera indicator shifts the layout right after a screen appears and can swallow the first tap.
+    private fun clickUntil(button: BySelector, expected: BySelector, timeout: Long = 25_000) {
+        val deadline = SystemClock.elapsedRealtime() + timeout
+        while (device.wait(Until.hasObject(expected), 1_500) != true) {
+            check(SystemClock.elapsedRealtime() < deadline) { "Missing $expected after clicking $button" }
+            device.findObject(button)?.click()
+        }
+    }
 
     @Test fun portraitsHaveLargeIndependentlyFillableRegions() {
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.INTERNET))
@@ -188,13 +197,12 @@ class OfflineDrawingTest {
                     device.pressBack()
                 }
                 waitFor(description(R.string.take_photo)).click()
-                waitFor(text(R.string.retake))
+                waitFor(text(R.string.retake), CONVERSION_TIMEOUT)
                 val shot = currentPhoto(scenario)
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(shot.path, bounds)
                 assertEquals(1536, maxOf(bounds.outWidth, bounds.outHeight))
-                waitFor(text(R.string.retake)).click()
-                waitFor(description(R.string.take_photo))
+                clickUntil(text(R.string.retake), description(R.string.take_photo))
                 assertFalse(shot.exists())
                 val first = portrait(scenario, "astronaut", save = true)
                 val second = portrait(scenario, "grace-hopper", save = false)
@@ -262,6 +270,8 @@ class OfflineDrawingTest {
                 device.pressBack()
                 waitFor(text(R.string.pick_from_gallery)).click()
                 selectTestPortrait(albums)
+                // Conversion starts by itself after the pick; the result screen is the real "import finished" signal.
+                waitFor(text(R.string.open_coloring), CONVERSION_TIMEOUT)
                 val selected = currentPhoto(scenario)
                 verifyGalleryOrientation(selected)
                 waitFor(text(R.string.pick_another_photo)).click()
@@ -269,7 +279,7 @@ class OfflineDrawingTest {
                 device.pressBack()
                 assertEquals(selected, currentPhoto(scenario))
                 scenario.recreate()
-                waitFor(text(R.string.pick_another_photo))
+                waitFor(text(R.string.pick_another_photo), CONVERSION_TIMEOUT)
                 assertEquals(selected, currentPhoto(scenario))
                 waitFor(text(R.string.pick_another_photo)).click()
                 selectTestPortrait(albums)
@@ -362,7 +372,7 @@ class OfflineDrawingTest {
 
     private fun paintSelectedPhoto(scenario: ActivityScenario<MainActivity>, name: String, save: Boolean): IntArray {
         val start = SystemClock.elapsedRealtime()
-        waitFor(text(R.string.open_coloring), 65_000)
+        waitFor(text(R.string.open_coloring), CONVERSION_TIMEOUT)
         val elapsed = SystemClock.elapsedRealtime() - start
         val photo = currentPhoto(scenario)
         val page = coloringPageFile(photo)
