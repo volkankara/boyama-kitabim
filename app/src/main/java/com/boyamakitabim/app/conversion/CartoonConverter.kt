@@ -23,6 +23,11 @@ internal suspend fun decodeOwnedBitmap(dispatcher: CoroutineDispatcher, decode: 
 
 internal enum class ConversionProblem { OFFLINE, TIMEOUT, SERVER, BUSY, NO_PERSON, CONNECTION, INVALID_IMAGE, CONFIGURATION, MISSING_PHOTO, INTERRUPTED, STORAGE, DEVICE }
 
+/** Fotoğraftan kaynaklanan sorunlarda aynı fotoğrafla tekrar denemek işe yaramaz. */
+internal val ConversionProblem.retryable: Boolean
+    get() = this != ConversionProblem.NO_PERSON && this != ConversionProblem.INVALID_IMAGE &&
+        this != ConversionProblem.MISSING_PHOTO
+
 internal class ConversionException(val problem: ConversionProblem, cause: Throwable? = null) :
     IOException(problem.name, cause)
 

@@ -220,7 +220,6 @@
     </plurals>
     <string name="template_open_failed">Boyama sayfası açılamadı. Tekrar deneyebilirsin.</string>
     <string name="pick_another_photo">Başka fotoğraf seç</string>
-    <string name="back_to_photo_selection">Fotoğraf seçimine dön</string>
     <string name="gallery_import_failed">Bu fotoğraf açılamadı. Telefonunda kayıtlı başka bir fotoğraf seçebilirsin.</string>
     <string name="gallery_picker_unavailable">Fotoğraf seçici açılamadı. Lütfen tekrar dene.</string>
     <string name="picked_photo_preview">Seçilen fotoğrafın önizlemesi</string>
@@ -251,7 +250,7 @@
     <string name="lan_permission_title">Bilgisayarına bağlan</string>
     <string name="lan_permission_info">Fotoğrafını boyama sayfasına dönüştürmek için aynı ağdaki bilgisayara erişim izni gerekiyor.</string>
     <string name="allow_lan">Yerel ağ izni ver</string>
-    <string name="conversion_image">Gelen çizim açılamadı. Yeni bir çizim almak için tekrar dene.</string>
+    <string name="conversion_small_photo">Bu fotoğraf çok küçük. Daha yakından çek ya da başka fotoğraf seç.</string>
     <string name="conversion_config">Dönüştürme sunucusunun adresi bu sürümde ayarlanmamış veya geçersiz.</string>
     <string name="conversion_interrupted">Dönüştürme yarıda kaldı. Aynı fotoğrafla tekrar deneyebilirsin.</string>
     <string name="conversion_storage">Çizim hazırlanamadı. Cihazda yeterli boş yer olduğunu kontrol et.</string>

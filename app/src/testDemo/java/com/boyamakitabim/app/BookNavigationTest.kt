@@ -220,7 +220,7 @@ class BookNavigationTest {
             label(R.string.convert_photo).performClick()
             awaitEnabled(R.string.try_again)
             label(R.string.conversion_storage).assertIsDisplayed()
-            label(R.string.new_photo).assertIsDisplayed()
+            label(R.string.retake).assertIsDisplayed()
         }
         openDamagedPage()
         label(R.string.try_again).performClick()
@@ -228,7 +228,7 @@ class BookNavigationTest {
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
         awaitEnabled(R.string.convert_photo)
         openDamagedPage()
-        label(R.string.new_photo).performClick()
+        label(R.string.retake).performClick()
         awaitEnabled(R.string.open_settings)
         assertFalse(photo.exists())
         assertFalse(coloringPageFile(photo).exists())
