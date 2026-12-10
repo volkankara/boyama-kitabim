@@ -63,6 +63,7 @@
 - Commit mesajları Türkçe ve `tür: özet` biçimindedir; ek imza satırı yoktur.
 - Komutlar repo kökünden ve `export JAVA_HOME=/opt/homebrew/opt/openjdk@17` ile çalışır.
 - Cihaz testleri `Boyama_API37` emülatöründe koşar.
+- Her görevin sonunda bütün kaynak kümeleri derlenir ve JVM testleri yeşildir: `./gradlew :app:testOfflineDebugUnitTest :app:testDemoDebugUnitTest :app:assembleOfflineDebugAndroidTest`. Bir görev bir metni, sınıfı ya da fonksiyonu silerse, ona atıf yapan testleri de (bütün kaynak kümelerinde) aynı görevde günceller ya da siler.
 - `connected…AndroidTest` uygulamayı cihazdan kaldırır. Elle denemeden önce `./gradlew :app:installOfflineDebug` çalıştırılır.
 
 ## İnceleme odağı
@@ -94,6 +95,8 @@ git switch sila && git pull && git switch -c motor-v2/1-sade-ekran
   - `app/src/main/java/com/boyamakitabim/app/ui/StepScreen.kt` (`ConversionPreview`)
   - `app/src/main/java/com/boyamakitabim/app/ui/DrawingInformation.kt`
   - `app/src/main/res/values/strings.xml`
+  - Silinen metinlere ya da kaldırılan ekranlara atıf yapan testler: `BookNavigationTest` (yalnızca fotoğraf ile çizimin yan yana olduğunu doğrulayan kısım), `OfflineDrawingTest` (detay kaydırıcısı bölümü).
+- Silinen: `app/src/androidTestOffline/java/com/boyamakitabim/app/VersionComparisonDeviceTest.kt`. Sınadığı ekran bu görevde kalkıyor.
 - Test: `app/src/test/java/com/boyamakitabim/app/conversion/ConversionTest.kt`
 
 **Arayüzler:**
@@ -135,6 +138,7 @@ git switch sila && git pull && git switch -c motor-v2/1-sade-ekran
 - [ ] **Adım 3: `ConversionViewModel`'i sadeleştirin**
   - `selectDetail`, `prepareVariants` ve `variantFailed` silinir.
   - `open()` her zaman `DrawingDetail.MEDIUM.page(stages)` sayfasını açar. Kayıtlı `"detail"` ve `"character"` anahtarları okunmaz ve yazılmaz.
+  - Geri yükleme koşulu yalnızca `MEDIUM` sayfasının boş olmamasını ister; diğer detay sayfaları aranmaz. (PR 2'deki yeni motor yalnızca bu sayfayı yazar.)
   - `startPainting`, `bindPaintLayers(photo, PortraitVersion.NATURAL, DrawingDetail.MEDIUM)` çağırır ve `reference-character` işaretini yazmaz.
   - Dosya `ComparableCartoonConverter`'ı artık hiç anmaz.
 
@@ -154,12 +158,13 @@ git switch sila && git pull && git switch -c motor-v2/1-sade-ekran
   - Değişen metinler:
     - `open_coloring` → "Boyayalım!";
     - `conversion_loading` → "Boyama sayfan hazırlanıyor…".
-  - Kullanılmaz hale gelen metinler silinir: `comparison_original`, `comparison_drawing`, `drawing_detail`, `current_drawing_detail`, `character_proportions`, `compare_versions`, `variant_error`, `no_head_scale`, `previous_drawing`, `natural_drawing`, `character_drawing`, `back_to_photo_selection`.
+  - Kullanılmaz hale gelen metinler silinir: `comparison_original`, `comparison_drawing`, `drawing_detail`, `current_drawing_detail`, `character_proportions`, `compare_versions`, `variant_error`, `no_head_scale`, `previous_drawing`, `natural_drawing`, `character_drawing`.
+  - `back_to_photo_selection` hata ekranında kullanıldığı için Görev 2'de silinir.
   - `detail_*` metinleri PR 3'e kadar kalır, çünkü `DrawingDetail.label` onları kullanıyor.
 
 - [ ] **Adım 5: Testlerin geçtiğini görün**
-  - Komut: Adım 2'deki komut ve ardından `./gradlew :app:assembleOfflineDebug :app:assembleDemoDebug`.
-  - Beklenen: PASS ve iki derleme de başarılı.
+  - Komut: Adım 2'deki komut ve ardından `./gradlew :app:testDemoDebugUnitTest :app:assembleOfflineDebug :app:assembleDemoDebug :app:assembleOfflineDebugAndroidTest`.
+  - Beklenen: PASS ve bütün derlemeler başarılı.
 
 - [ ] **Adım 6: Commit**
   - Mesaj: `feat: sonuç ekranını tek çizim ve iki düğmeye indir`
@@ -213,6 +218,7 @@ git switch sila && git pull && git switch -c motor-v2/1-sade-ekran
 
 - [ ] **Adım 3: Kuralı uygulayın**
   - `failureView` bugünkü `when` eşlemesini taşır. Tek fark: `INVALID_IMAGE` yeni `conversion_small_photo` metnine bağlanır ve `conversion_image` silinir.
+  - Hata ekranındaki eski `back_to_photo_selection` / `new_photo` düğmesinin yerini `replace` alır; `back_to_photo_selection` metni silinir. `new_photo` kalır (`LocalServerPermission.kt` kullanıyor).
   - Simge:
     - tekrar denenebilir hatalarda `R.drawable.ic_conversion`;
     - fotoğraf kaynaklı hatalarda `R.drawable.ic_camera`.
@@ -293,7 +299,7 @@ LaunchedEffect(camera.photo, resumed) {
     - Sistem geri tuşu da bunu çağırır: `BackHandler(onBack = back)`.
     - Galeriden gelen `newPhoto`, `rememberLauncherForActivityResult(GalleryPicker)` ile seçiciyi açar. Seçim gelirse `model.cancel(); book.importPhoto(uri)` çağrılır. Mevcut `LaunchedEffect(photo) { model.open(photo) }` yeni fotoğrafı dönüştürür. Seçim iptal edilirse sonuç ekranı kalır.
   - `onTemplates` içindeki `rememberDraft(Routes.CAMERA)` dalı silinir.
-  - Silinen metinler: `convert_photo`, `photo_preview`, `picked_photo_preview`.
+  - Silinen metinler: `convert_photo`, `photo_preview`, `picked_photo_preview`. `androidTestOffline` içindeki atıfları (`OfflineDrawingTest`) derlenecek kadar güncellenir; akış beklentilerinin geri kalanı Görev 5'te.
 
 - [ ] **Adım 4: Testlerin geçtiğini görün**
   - Komut: Adım 2'deki komut.
@@ -354,16 +360,15 @@ LaunchedEffect(camera.photo, resumed) {
 - Değişen:
   - `app/src/androidTestOffline/java/com/boyamakitabim/app/StudioDeviceTest.kt`
   - `app/src/androidTestOffline/java/com/boyamakitabim/app/OfflineDrawingTest.kt`
-- Silinen: `app/src/androidTestOffline/java/com/boyamakitabim/app/VersionComparisonDeviceTest.kt`. Sınadığı ekran kalktı.
 
 - [ ] **Adım 1: Testleri güncelleyin**
   - `StudioDeviceTest.kt:131-135`: `LOW` ve `HIGH` sayfalarının farklı olmasını bekleyen `assertFalse` silinir (K15).
   - `OfflineDrawingTest`:
     - `paintSelectedPhoto` `convert_photo`'ya tıklamaz.
-    - Detay kaydırıcısı bölümü (`drawing_detail` … `detail_high`, satır 376–386) silinir.
+    - Detay kaydırıcısı bölümünün Görev 1'de silindiği doğrulanır.
     - Başlığa uzun basış ve `stage_mask` kontrolü kalır; testler debug derlemede koşuyor.
     - Deklanşör ve galeri akışlarında "Tekrar çek" ya da "Başka fotoğraf seç" artık sonuç ekranında beklenir.
-    - Kaldırılan metin kimliklerine kalan bütün atıflar silinir. Arama: `rg "convert_photo|photo_preview|drawing_detail|line_art" app/src/androidTestOffline`.
+    - Kaldırılan metin kimliklerine atıf kalmadığı doğrulanır: `rg "convert_photo|photo_preview|drawing_detail|compare_versions" app/src` boş döner.
 
 - [ ] **Adım 2: Bütün testleri çalıştırın**
   - Komutlar:
