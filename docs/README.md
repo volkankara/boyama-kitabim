@@ -15,7 +15,7 @@ Projeye yeni gelen biri için okuma sırası:
 | Belge | Konu | Durum |
 |---|---|---|
 | [Play Store'a hazırlık](tasarim/2026-12-09-play-store-hazirlik-design.md) | Faz 0–4: CI, kararlılık, kalıcı çalışmalar, mağaza uyumu, yayın paketi | Onay bekliyor |
-| [Çizim motoru v2](tasarim/2026-12-09-cizim-motoru-v2-design.md) | Yeni, açık lisanslı çizim motoru ve çocuk için sade fotoğraf akışı | Onay bekliyor |
+| [Çizim motoru v2](tasarim/2026-12-09-cizim-motoru-v2-design.md) | Yeni, açık lisanslı çizim motoru ve çocuk için sade fotoğraf akışı | Onaylandı, 10 Aralık 2026 |
 
 ## Klasörler
 

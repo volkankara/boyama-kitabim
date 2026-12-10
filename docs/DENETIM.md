@@ -5,7 +5,7 @@
 | **Tarih** | 9 Aralık 2026 |
 | **İncelenen** | Boyama Kitabım 1.9.0 (`main` @ `a871c2b`) |
 | **Hazırlayan** | Sıla |
-| **Durum** | Hedefler onay bekliyor |
+| **Durum** | Hedefler onaylandı (Sıla, 10 Aralık 2026) |
 
 Bu belge iki soruya cevap verir:
 1. **Bugün neredeyiz?**
@@ -81,12 +81,12 @@ Sıra önemli: her adım bir öncekinin üzerine kurulur. Her adım `sila`'dan a
 | 9 Ara | Veritabanı yok; her çalışma kendi klasöründe | Asıl veri resim; kayıt az; dosya modeli daha basit ve tutarlı |
 | 9 Ara | Sunucu yok; her şey telefonda | Maliyet ve bakım yok; çocuk fotoğrafları cihazdan çıkmaz |
 | 9 Ara | Şimdilik gerçek test telefonu yok; hız ölçümü emülatörde eski motora göre yapılır | Gerçek ölçüm Motor v2 PR 2 sonunda |
+| 10 Ara | Motor v2 tasarımı ve bu belgedeki hedefler onaylandı | Uygulama planına geçilebilir |
 
 ## 6. Açık konular
 
 | Konu | Kimde |
 |---|---|
-| Motor v2 tasarımının onayı | Sıla |
 | Play hazırlığı tasarımının onayı | Sıla |
 | Play Console formları, gizlilik politikası sayfasının barındırılması, mağaza görselleri | Volkan |
 | `server/` silinmeden önce `arsiv/1.9.0` etiketi | Volkan |

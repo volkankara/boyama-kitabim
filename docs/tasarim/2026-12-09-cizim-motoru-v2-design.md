@@ -1,7 +1,7 @@
 # Çizim motoru v2 ve çocuk için sade fotoğraf akışı — tasarım
 
 - **Tarih:** 9 Aralık 2026
-- **Durum:** Taslak, Sıla'nın onayını bekliyor
+- **Durum:** Onaylandı (Sıla, 10 Aralık 2026). Uygulama planı: [2026-12-10-cizim-motoru-v2-plan.md](2026-12-10-cizim-motoru-v2-plan.md)
 - **Branch:** `sila`
 - **İlgili belgeler:**
   - [Play Store'a hazırlık tasarımı](2026-12-09-play-store-hazirlik-design.md): bu iş oradaki faz sırasına bir adım ekliyor, bkz. §8.
