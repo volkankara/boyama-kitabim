@@ -137,13 +137,6 @@ internal class BookViewModel(application: Application, private val savedState: S
         photo?.let(::deletePhotoFiles)
     }
 
-    fun photoUnavailable(file: File) {
-        if (camera.value.photo == file) {
-            discardPhoto()
-            mutableCamera.value = CameraUiState(error = R.string.photo_missing)
-        }
-    }
-
     override fun onCleared() {
         camera.value.photo?.takeUnless { it.name == draft.getString(PHOTO_NAME, null) }?.let(::deletePhotoFiles)
         super.onCleared()

@@ -222,7 +222,6 @@
     <string name="pick_another_photo">Başka fotoğraf seç</string>
     <string name="gallery_import_failed">Bu fotoğraf açılamadı. Telefonunda kayıtlı başka bir fotoğraf seçebilirsin.</string>
     <string name="gallery_picker_unavailable">Fotoğraf seçici açılamadı. Lütfen tekrar dene.</string>
-    <string name="picked_photo_preview">Seçilen fotoğrafın önizlemesi</string>
     <string name="switch_to_front">Ön kameraya geç</string>
     <string name="switch_to_back">Arka kameraya geç</string>
     <string name="permission_title">Kamera izni gerekli</string>
@@ -233,9 +232,7 @@
     <string name="capture_failed">Fotoğraf hazırlanamadı. Lütfen tekrar çek.</string>
     <string name="photo_missing">Fotoğrafa artık erişilemiyor. Yeni bir fotoğraf çekebilir veya galerinden seçebilirsin.</string>
     <string name="preparing_photo">Fotoğraf hazırlanıyor</string>
-    <string name="photo_preview">Çekilen fotoğrafın önizlemesi</string>
     <string name="retake">Tekrar çek</string>
-    <string name="convert_photo">Çizgi filme çevir</string>
     <string name="go_back">Geri dön</string>
     <string name="conversion_title">Dönüştürme</string>
     <string name="conversion_loading">Boyama sayfan hazırlanıyor…</string>

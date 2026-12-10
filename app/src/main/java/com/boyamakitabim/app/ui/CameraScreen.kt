@@ -10,14 +10,10 @@ import android.graphics.Bitmap
 import android.view.Choreographer
 import android.net.Uri
 import android.provider.Settings
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -29,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -52,13 +47,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withContext
 
-private object GalleryPicker : ActivityResultContracts.PickVisualMedia() {
+internal object GalleryPicker : ActivityResultContracts.PickVisualMedia() {
     override fun createIntent(context: Context, input: PickVisualMediaRequest): Intent =
         super.createIntent(context, input).putExtra(Intent.EXTRA_LOCAL_ONLY, true)
 }
 
 @Composable
-internal fun CameraScreen(book: BookViewModel, onConvert: () -> Unit, onTemplates: () -> Unit) {
+internal fun CameraScreen(book: BookViewModel, onTemplates: () -> Unit) {
     val state by book.camera.collectAsStateWithLifecycle()
     var about by rememberSaveable { mutableStateOf(false) }
     if (about) AboutModels { about = false }
@@ -69,11 +64,7 @@ internal fun CameraScreen(book: BookViewModel, onConvert: () -> Unit, onTemplate
         } catch (_: ActivityNotFoundException) { book.pickerUnavailable() }
     }
     var front by rememberSaveable { mutableStateOf(false) }
-    val photo = state.photo
-    if (photo != null) {
-        BackHandler(onBack = book::discardPhoto)
-        PhotoReview(photo, state, book::photoUnavailable, if (state.fromGallery) choosePhoto else book::discardPhoto, onConvert, onTemplates)
-    } else if (rememberCameraPermission()) {
+    if (rememberCameraPermission()) {
         Box(Modifier.fillMaxSize()) {
             ImmersiveCamera()
             LiveCamera(front, state.capturing, onSwitch = { front = !front }, onCapture = book::capture)
@@ -194,42 +185,5 @@ internal fun rememberPhotoBitmap(file: File, onUnavailable: (File) -> Unit): Ima
             }
         }
         bitmap
-    }
-}
-
-@Composable
-private fun PhotoReview(file: File, state: CameraUiState, onUnavailable: (File) -> Unit,
-    onReplace: () -> Unit, onConvert: () -> Unit, onTemplates: () -> Unit) {
-    val bitmap = rememberPhotoBitmap(file, onUnavailable)
-    Column(
-        modifier = Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(Modifier.fillMaxWidth().padding(start = 12.dp, top = 4.dp)) { TemplateButton(onTemplates, !state.capturing) }
-        Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-            if (bitmap != null) {
-                Image(bitmap, stringResource(if (state.fromGallery) R.string.picked_photo_preview else R.string.photo_preview),
-                    Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-            } else {
-                CircularProgressIndicator(color = Color.White)
-            }
-        }
-        PhotoNotice(state.error)
-        Row(
-            Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            OutlinedButton(
-                onClick = onReplace,
-                enabled = !state.capturing,
-                modifier = Modifier.weight(0.9f).heightIn(min = 52.dp),
-                border = BorderStroke(1.dp, Color.White),
-            ) { Text(stringResource(if (state.fromGallery) R.string.pick_another_photo else R.string.retake), color = Color.White) }
-            Button(
-                onClick = onConvert,
-                enabled = bitmap != null && !state.capturing,
-                modifier = Modifier.weight(1.2f).heightIn(min = 52.dp),
-            ) { Text(stringResource(R.string.convert_photo)) }
-        }
     }
 }

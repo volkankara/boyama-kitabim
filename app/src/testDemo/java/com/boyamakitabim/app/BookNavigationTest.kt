@@ -2,6 +2,7 @@ package com.boyamakitabim.app
 
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
@@ -52,10 +53,10 @@ class BookNavigationTest {
     }
 
     private fun openColoring() {
-        label(R.string.convert_photo).performClick()
         awaitEnabled(R.string.open_coloring)
         val drawing = hasContentDescription(compose.activity.getString(R.string.line_art))
         compose.onNode(drawing).assertIsDisplayed()
+        compose.onAllNodes(hasContentDescription("Çekilen fotoğrafın önizlemesi")).assertCountEquals(0)
         label(R.string.open_coloring).performClick()
         awaitEnabled(R.string.done)
     }
@@ -72,8 +73,7 @@ class BookNavigationTest {
                 }
             }
         }
-        val convert = hasText(compose.activity.getString(R.string.convert_photo)) and isEnabled()
-        compose.waitUntil(15_000) { compose.onAllNodes(convert).fetchSemanticsNodes().isNotEmpty() }
+        awaitEnabled(R.string.open_coloring)
         return checkNotNull(book.camera.value.photo)
     }
 
@@ -143,25 +143,6 @@ class BookNavigationTest {
     }
 
     @Test
-    fun leavingATemplateReturnsToItsCategoryAndPreservesTheSelectedPhoto() {
-        val photo = preparePhoto()
-        label(R.string.template_library).performClick()
-        label(R.string.category_animals).performClick()
-        label(R.string.template_fish).performClick()
-        awaitEnabled(R.string.done)
-        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        label(R.string.confirm_leave).assertIsDisplayed()
-        label(R.string.delete_painting).performClick()
-        awaitEnabled(R.string.template_fish)
-        label(R.string.template_simple).assertIsSelected()
-        repeat(2) { compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick() }
-        awaitEnabled(R.string.convert_photo)
-        assertTrue(photo.isFile)
-        val book = ViewModelProvider(compose.activity)[BookViewModel::class.java]
-        assertEquals(photo, book.camera.value.photo)
-    }
-
-    @Test
     fun skippingSaveReturnsToCameraAndDeletesTheWholeSession() {
         val photo = preparePhoto()
         openColoring()
@@ -172,10 +153,10 @@ class BookNavigationTest {
         awaitEnabled(R.string.open_settings)
         assertEquals(emptyList<String>(), photo.parentFile!!.list()!!.toList())
 
-        preparePhoto()
-        label(R.string.convert_photo).performClick()
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
-        label(R.string.retake).assertIsDisplayed()
+        val second = preparePhoto()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        awaitEnabled(R.string.open_settings)
+        assertFalse(second.exists())
         label(R.string.finish_title).assertDoesNotExist()
     }
 
@@ -205,33 +186,39 @@ class BookNavigationTest {
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
         label(R.string.delete_painting).performClick()
         awaitEnabled(R.string.open_coloring)
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
-        label(R.string.retake).assertIsDisplayed()
-        label(R.string.retake).performClick()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        awaitEnabled(R.string.open_settings)
         assertFalse("Discarded photo still exists: $photo", photo.exists())
-        label(R.string.convert_photo).assertDoesNotExist()
+        label(R.string.open_coloring).assertDoesNotExist()
     }
 
     @Test
-    fun unreadablePageCanBeRetriedOrReplacedWithANewPhoto() {
+    fun unreadableResultCanBeRetriedOrReplaced() {
         val photo = preparePhoto()
-        fun openDamagedPage() {
+        fun damageAndReopen() {
             coloringPageFile(photo).writeText("invalid")
-            label(R.string.convert_photo).performClick()
+            compose.activityRule.scenario.recreate()
             awaitEnabled(R.string.try_again)
             label(R.string.conversion_storage).assertIsDisplayed()
             label(R.string.retake).assertIsDisplayed()
         }
-        openDamagedPage()
+        damageAndReopen()
         label(R.string.try_again).performClick()
         awaitEnabled(R.string.open_coloring)
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
-        awaitEnabled(R.string.convert_photo)
-        openDamagedPage()
+        damageAndReopen()
         label(R.string.retake).performClick()
         awaitEnabled(R.string.open_settings)
         assertFalse(photo.exists())
         assertFalse(coloringPageFile(photo).exists())
+    }
+
+    @Test
+    fun systemBackFromResultReturnsToCameraAndDeletesThePhoto() {
+        val photo = preparePhoto()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        awaitEnabled(R.string.open_settings)
+        assertFalse(photo.exists())
+        compose.waitForIdle(); label(R.string.open_coloring).assertDoesNotExist()
     }
 
     @Test
@@ -255,7 +242,8 @@ class BookNavigationTest {
         assertFalse(File(raw.parentFile, raw.nameWithoutExtension + ".jpg").exists())
         val replacement = preparePhoto()
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        label(R.string.convert_photo).assertDoesNotExist()
+        awaitEnabled(R.string.open_settings)
         assertFalse(replacement.exists())
+        label(R.string.open_coloring).assertDoesNotExist()
     }
 }

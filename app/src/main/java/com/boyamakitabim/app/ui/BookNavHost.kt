@@ -1,10 +1,18 @@
 package com.boyamakitabim.app.ui
 
+import android.content.ActivityNotFoundException
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
@@ -62,17 +70,16 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
     }
     NavHost(navController = navigation, startDestination = Routes.CAMERA) {
         composable(Routes.CAMERA) {
+            val camera by book.camera.collectAsStateWithLifecycle()
+            val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+            // The camera only shows while there is no photo; a photo that appears here is a fresh shot or pick.
+            LaunchedEffect(camera.photo, resumed) {
+                if (camera.photo != null && resumed && book.draftScreen() !in setOf(Routes.COLORING, Routes.FINISH))
+                    navigation.navigate(Routes.CONVERSION) { launchSingleTop = true }
+            }
             if (template == null) CameraScreen(
                 book = book,
-                onConvert = dropUnlessResumed {
-                    book.camera.value.photo?.let { photo ->
-                        if (photo.isFile) navigation.navigate(Routes.CONVERSION) else book.photoUnavailable(photo)
-                    }
-                },
-                onTemplates = dropUnlessResumed {
-                    if (book.camera.value.photo != null && book.draftScreen() == null) book.rememberDraft(Routes.CAMERA)
-                    navigation.navigate(Routes.LIBRARY)
-                },
+                onTemplates = dropUnlessResumed { navigation.navigate(Routes.LIBRARY) },
             )
         }
         composable(Routes.LIBRARY) {
@@ -120,12 +127,23 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                 val model = viewModel<ConversionViewModel> {
                     ConversionViewModel(createCartoonConverter(context), createSavedStateHandle())
                 }
-                val back = dropUnlessResumed { model.cancel(); navigation.popBackStack() }
-                val newPhoto = dropUnlessResumed {
+                val back = dropUnlessResumed {
                     model.cancel()
                     book.discardPhoto()
                     navigation.popBackStack(Routes.CAMERA, inclusive = false)
                 }
+                BackHandler(onBack = back)
+                val picker = rememberLauncherForActivityResult(GalleryPicker) { uri ->
+                    if (uri != null) {
+                        model.cancel()
+                        book.importPhoto(uri)
+                    }
+                }
+                val newPhoto = if (camera.fromGallery) dropUnlessResumed {
+                    try {
+                        picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    } catch (_: ActivityNotFoundException) { book.pickerUnavailable() }
+                } else back
                 LaunchedEffect(photo) { model.open(photo) }
                 ConversionScreen(model = model, photo = photo, fromGallery = camera.fromGallery, onBack = back, onNewPhoto = newPhoto,
                     onContinue = dropUnlessResumed {

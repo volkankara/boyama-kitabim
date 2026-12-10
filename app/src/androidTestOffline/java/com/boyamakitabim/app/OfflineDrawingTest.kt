@@ -262,13 +262,11 @@ class OfflineDrawingTest {
                 device.pressBack()
                 waitFor(text(R.string.pick_from_gallery)).click()
                 selectTestPortrait(albums)
-                waitFor(description(R.string.picked_photo_preview))
                 val selected = currentPhoto(scenario)
                 verifyGalleryOrientation(selected)
                 waitFor(text(R.string.pick_another_photo)).click()
                 waitForPickerTab(albums)
                 device.pressBack()
-                waitFor(description(R.string.picked_photo_preview))
                 assertEquals(selected, currentPhoto(scenario))
                 scenario.recreate()
                 waitFor(text(R.string.pick_another_photo))
@@ -363,7 +361,6 @@ class OfflineDrawingTest {
     }
 
     private fun paintSelectedPhoto(scenario: ActivityScenario<MainActivity>, name: String, save: Boolean): IntArray {
-        waitFor(text(R.string.convert_photo)).click()
         val start = SystemClock.elapsedRealtime()
         waitFor(text(R.string.open_coloring), 65_000)
         val elapsed = SystemClock.elapsedRealtime() - start
