@@ -17,7 +17,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -74,55 +75,67 @@ internal fun ConversionPreview(
         topBar = { BookTopBar(onBack) },
     ) { insets ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-            // The drawing takes the free height; on a short screen it keeps a minimum and the column scrolls.
-            Column(
+            // The drawing takes the free height; on a short screen it keeps 200dp and the column scrolls.
+            Layout(
                 modifier = Modifier
                     .widthIn(max = 840.dp)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .heightIn(min = maxHeight)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.comparison_ready),
-                    modifier = Modifier.semantics { heading() }.then(if (onInspect != null)
-                        Modifier.combinedClickable(onLongClickLabel = stringResource(R.string.drawing_stages),
-                            onLongClick = onInspect, onClick = {}) else Modifier),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Surface(
-                    modifier = Modifier.fillMaxWidth().weight(1f).layout { measurable, constraints ->
-                        val height = maxOf(constraints.maxHeight, 200.dp.roundToPx())
-                        val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, height))
-                        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-                    },
-                    shape = MaterialTheme.shapes.small,
-                    color = Color.White,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Box(Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) {
-                        if (drawing != null) {
-                            Image(drawing, stringResource(R.string.line_art), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                        } else {
-                            CircularProgressIndicator()
+                content = {
+                    Text(
+                        text = stringResource(R.string.comparison_ready),
+                        modifier = Modifier.semantics { heading() }.then(if (onInspect != null)
+                            Modifier.combinedClickable(onLongClickLabel = stringResource(R.string.drawing_stages),
+                                onLongClick = onInspect, onClick = {}) else Modifier),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Surface(
+                        modifier = Modifier.fillMaxWidth().layoutId(DRAWING_SLOT),
+                        shape = MaterialTheme.shapes.small,
+                        color = Color.White,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        Box(Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) {
+                            if (drawing != null) {
+                                Image(drawing, stringResource(R.string.line_art), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                            } else {
+                                CircularProgressIndicator()
+                            }
                         }
                     }
+                    PhotoNotice(notice)
+                    Button(
+                        onClick = onContinue,
+                        enabled = drawing != null,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        shape = MaterialTheme.shapes.large,
+                    ) {
+                        Text(stringResource(R.string.open_coloring))
+                    }
+                    OutlinedButton(onNewPhoto, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                        Text(stringResource(newPhotoLabel))
+                    }
+                },
+            ) { measurables, constraints ->
+                val gap = 12.dp.roundToPx()
+                val width = constraints.maxWidth
+                val loose = Constraints(minWidth = width, maxWidth = width)
+                val others = measurables.filter { it.layoutId != DRAWING_SLOT }.associateWith { it.measure(loose) }
+                val used = others.values.sumOf { it.height } + gap * (measurables.size - 1)
+                val drawingHeight = maxOf(200.dp.roundToPx(), constraints.minHeight - used)
+                val placeables = measurables.map {
+                    others[it] ?: it.measure(Constraints.fixed(width, drawingHeight))
                 }
-                PhotoNotice(notice)
-                Button(
-                    onClick = onContinue,
-                    enabled = drawing != null,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    shape = MaterialTheme.shapes.large,
-                ) {
-                    Text(stringResource(R.string.open_coloring))
-                }
-                OutlinedButton(onNewPhoto, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                    Text(stringResource(newPhotoLabel))
+                layout(width, used + drawingHeight) {
+                    var y = 0
+                    placeables.forEach { it.place(0, y); y += it.height + gap }
                 }
             }
         }
     }
 }
+
+private const val DRAWING_SLOT = "drawing"

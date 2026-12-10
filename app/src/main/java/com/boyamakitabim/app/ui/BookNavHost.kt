@@ -149,7 +149,8 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                 } else back
                 LaunchedEffect(photo) { model.open(photo) }
                 ConversionScreen(model = model, photo = photo, fromGallery = camera.fromGallery,
-                    replacing = camera.capturing, notice = camera.error, onBack = back, onNewPhoto = newPhoto,
+                    replacing = camera.capturing, notice = camera.error, onBack = back,
+                    onRetry = { book.clearError(); model.retry() }, onNewPhoto = newPhoto,
                     onContinue = dropUnlessStarted {
                         book.clearError()
                         book.rememberDraft(Routes.COLORING)

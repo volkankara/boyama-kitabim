@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.click
@@ -312,7 +313,7 @@ class BookNavigationTest {
         assertEquals(old, book.camera.value.photo)
 
         // The notice must not cover the button it tells the child to use: a real touch reaches it.
-        label(R.string.pick_another_photo).performTouchInput { click() }
+        label(R.string.pick_another_photo).performScrollTo().performTouchInput { click() }
         compose.waitForIdle()
         compose.onAllNodes(message).assertCountEquals(0)
 

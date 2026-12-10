@@ -34,10 +34,11 @@ internal fun ConversionScreen(
     replacing: Boolean,
     @StringRes notice: Int?,
     onContinue: () -> Unit,
+    onRetry: () -> Unit,
     onNewPhoto: () -> Unit,
     onBack: () -> Unit,
 ) {
-    ConversionContent(model, photo, fromGallery, replacing, notice, onContinue, onNewPhoto, onBack)
+    ConversionContent(model, photo, fromGallery, replacing, notice, onContinue, onRetry, onNewPhoto, onBack)
 }
 
 @Composable
@@ -48,6 +49,7 @@ private fun ConversionContent(
     replacing: Boolean,
     @StringRes notice: Int?,
     onContinue: () -> Unit,
+    onRetry: () -> Unit,
     onNewPhoto: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -92,7 +94,7 @@ private fun ConversionContent(
                         Text(stringResource(view.message), style = MaterialTheme.typography.bodyLarge)
                     }
                     if (view.canRetry) {
-                        Button(model::retry, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Button(onRetry, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                             Text(stringResource(R.string.try_again))
                         }
                         OutlinedButton(onNewPhoto, Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
