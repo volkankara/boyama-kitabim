@@ -239,7 +239,7 @@
     <string name="convert_photo">Çizgi filme çevir</string>
     <string name="go_back">Geri dön</string>
     <string name="conversion_title">Dönüştürme</string>
-    <string name="conversion_loading">Çizgi film karakterin hazırlanıyor...</string>
+    <string name="conversion_loading">Boyama sayfan hazırlanıyor…</string>
     <string name="conversion_offline">İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.</string>
     <string name="conversion_timeout">60 saniye içinde yanıt alınamadı. Tekrar deneyebilirsin.</string>
     <string name="conversion_server">Sunucu fotoğrafı şu anda dönüştüremedi. Biraz sonra tekrar dene.</string>
@@ -259,14 +259,11 @@
     <string name="line_art">Boyama sayfası</string>
     <string name="comparison_ready">Boyama sayfan hazır</string>
     <string name="comparison_original">Fotoğraf</string>
-    <string name="comparison_drawing">Çizim</string>
     <string name="consent_demo">Bu deneme sürümünde fotoğrafın cihazında kalır ve örnek bir boyama sayfası açılır. Sunuculu sürümde fotoğrafın yalnızca çizime dönüştürmek için gönderilir ve işlemden sonra sunucuda saklanmaz.</string>
     <string name="consent_server">Fotoğrafın, çizgi film karakterini hazırlamak için dönüştürme sunucusuna gönderilir. İşlem tamamlanınca fotoğrafın sunucuda saklanmaz.</string>
     <string name="consent_accept">Onayla ve başla</string>
     <string name="consent_later">Şimdi değil</string>
-    <string name="open_coloring">Bu çizimi boya</string>
-    <string name="drawing_detail">Detay</string>
-    <string name="current_drawing_detail">Detay · %1$s</string>
+    <string name="open_coloring">Boyayalım!</string>
     <string name="detail_low">Az</string>
     <string name="detail_medium">Orta</string>
     <string name="detail_high">Çok</string>
@@ -321,13 +318,6 @@
         <item>Kestane ten</item><item>Koyu kahve ten</item>
     </string-array>
     <string name="save_to_gallery">Galeriye kaydet</string>
-    <string name="character_proportions">Çizgi film oranı</string>
-    <string name="compare_versions">Sürümleri karşılaştır</string>
-    <string name="previous_drawing">1.7.10 · Önceki çizim</string>
-    <string name="natural_drawing">1.8.2 · Oran kapalı</string>
-    <string name="character_drawing">1.8.2 · Oran açık</string>
-    <string name="variant_error">Bu görünüm hazırlanamadı. Yeniden deneyebilirsin.</string>
-    <string name="variant_loading">Karşılaştırma telefonda hazırlanıyor…</string>
     <string name="stage_classes">Saç, yüz, vücut, giysi ve aksesuar maskeleri</string>
     <string name="stage_frame">Kadraj ve boyun sabitleme noktası</string>
     <string name="stage_hair">Saç çizgisi ve tutamların yönü</string>
@@ -337,7 +327,6 @@
     <string name="stage_widths">Silüet ve bölge çizgilerinin kalınlığı</string>
     <string name="stage_no_beard">Sakal için yeterli renk kanıtı bulunmadı.</string>
     <string name="stage_no_locks">Uzun tutamlar için yeterli saç alanı bulunmadı. Saçın görünen sınırı korundu.</string>
-    <string name="no_head_scale">Yüz konumu belirlenemediği için baş doğal oranında kaldı.</string>
     <string name="stage_face_prior">Yakın planda bulunan yüz çizgileri</string>
     <string name="stage_boundaries">Kapalı bölge sınırları</string>
     <string name="stage_ornament">Süs çizgileri</string>

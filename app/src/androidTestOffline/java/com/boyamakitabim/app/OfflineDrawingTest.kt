@@ -371,19 +371,10 @@ class OfflineDrawingTest {
         val page = coloringPageFile(photo)
         val stages = stagesDirectory(photo)
         val inspect = name == "astronaut"
-        val detail = if (inspect) DrawingDetail.HIGH else DrawingDetail.MEDIUM
+        val detail = DrawingDetail.MEDIUM
         if (inspect) {
             waitFor(description(R.string.line_art))
             device.waitForIdle()
-            val slider = waitFor(description(R.string.drawing_detail)).visibleBounds
-            fun detailTitle(id: Int) = By.pkg(context.packageName).text(
-                context.getString(R.string.current_drawing_detail, context.getString(id)))
-            device.swipe(slider.centerX(), slider.centerY(), slider.left + slider.width()/8, slider.centerY(), 20)
-            device.waitForIdle()
-            waitFor(detailTitle(R.string.detail_low))
-            waitFor(text(R.string.detail_high)).click()
-            device.waitForIdle()
-            waitFor(detailTitle(R.string.detail_high))
             waitFor(text(R.string.comparison_ready)).longClick()
             waitFor(text(R.string.drawing_stages))
             waitFor(text(R.string.stage_mask))

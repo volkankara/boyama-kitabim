@@ -161,4 +161,50 @@ class ConversionTest {
             runCurrent()
         } finally { Dispatchers.resetMain() }
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun readyStateCarriesOnlyTheMediumPageAndIgnoresSavedChoices() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        try {
+            val converter = object : StagedCartoonConverter {
+                override suspend fun prepare(photo: File, directory: File) {
+                    DrawingDetail.entries.forEach { it.page(directory).writeText(it.name) }
+                }
+            }
+            val photo = folder.newFile("camera.jpg")
+            val saved = SavedStateHandle(mapOf("detail" to 2, "character" to true))
+            val model = ConversionViewModel(converter, saved)
+            model.open(photo)
+            val ready =
+                withTimeout(5000) { model.state.first { it !is ConversionState.Loading } }
+                    as ConversionState.Ready
+            assertEquals("MEDIUM", ready.file.readText())
+            assertEquals(stagesDirectory(photo), ready.stages)
+            val restored = ConversionViewModel(converter, SavedStateHandle(mapOf("detail" to 2)))
+            restored.open(photo)
+            val again = restored.state.value as ConversionState.Ready
+            assertEquals("MEDIUM", again.file.readText())
+            assertEquals(stagesDirectory(photo), again.stages)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun unreadableResultIsRetryable() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        try {
+            val converter = object : StagedCartoonConverter {
+                override suspend fun prepare(photo: File, directory: File) {
+                    DrawingDetail.entries.forEach { it.page(directory).writeText(it.name) }
+                }
+            }
+            val photo = folder.newFile("camera.jpg")
+            val model = ConversionViewModel(converter, SavedStateHandle())
+            model.open(photo)
+            val ready =
+                withTimeout(5000) { model.state.first { it !is ConversionState.Loading } }
+                    as ConversionState.Ready
+            model.resultUnavailable(ready.file)
+            assertEquals(ConversionState.Failed(ConversionProblem.STORAGE), model.state.value)
+        } finally { Dispatchers.resetMain() }
+    }
 }

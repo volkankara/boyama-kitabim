@@ -25,10 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.boyamakitabim.app.R
-import com.boyamakitabim.app.conversion.ConversionState
 import com.boyamakitabim.app.conversion.DrawingDetail
 import com.boyamakitabim.app.conversion.DrawingStage
-import com.boyamakitabim.app.conversion.PortraitVersion
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -132,77 +130,6 @@ private fun ZoomableDrawing(file: File, label: Int) {
                 },
                 contentScale = ContentScale.Fit,
             )
-    }
-}
-
-@Composable
-internal fun VersionComparison(ready: ConversionState.Ready, retry: () -> Unit, close: () -> Unit) {
-    val root = ready.stages ?: return
-    val entries =
-        listOf(
-                R.string.previous_drawing to PortraitVersion.PREVIOUS,
-                R.string.natural_drawing to PortraitVersion.NATURAL,
-                R.string.character_drawing to PortraitVersion.CHARACTER,
-            )
-            .filter { (label, _) ->
-                label != R.string.character_drawing || !File(root, "no-face").isFile
-            }
-    var expanded by rememberSaveable(root.path) { mutableStateOf<Int?>(null) }
-    val chosen = entries.firstOrNull { it.first == expanded }
-    if (chosen != null) {
-        InformationScreen(chosen.first, { expanded = null }) {
-            ZoomableDrawing(ready.detail.page(chosen.second.inRoot(root)), chosen.first)
-        }
-        return
-    }
-    InformationScreen(R.string.compare_versions, close) {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (ready.preparingVariant) {
-                LinearProgressIndicator(Modifier.fillMaxWidth())
-                Text(stringResource(R.string.variant_loading))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                entries.forEach { (label, version) ->
-                    val file = ready.detail.page(version.inRoot(root))
-                    val available = file.length() > 0
-                    Column(
-                        Modifier.weight(1f).clickable(enabled = available) { expanded = label }
-                    ) {
-                        Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
-                        Box(
-                            Modifier.fillMaxWidth().aspectRatio(.75f).background(Color.White),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (available) {
-                                val bmp = rememberPhotoBitmap(file) {}
-                                if (bmp != null)
-                                    Image(
-                                        bmp,
-                                        stringResource(label),
-                                        Modifier.fillMaxSize(),
-                                        contentScale = ContentScale.Fit,
-                                    )
-                            }
-                        }
-                    }
-                }
-            }
-            if (
-                !ready.preparingVariant &&
-                    entries.any { ready.detail.page(it.second.inRoot(root)).length() == 0L }
-            ) {
-                Text(
-                    stringResource(
-                        if (ready.variantProblem != null) R.string.variant_error
-                        else R.string.variant_loading
-                    )
-                )
-                Button(retry) { Text(stringResource(R.string.try_again)) }
-            }
-        }
     }
 }
 

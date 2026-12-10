@@ -54,12 +54,8 @@ class BookNavigationTest {
     private fun openColoring() {
         label(R.string.convert_photo).performClick()
         awaitEnabled(R.string.open_coloring)
-        val photo = hasContentDescription(compose.activity.getString(R.string.photo_preview))
         val drawing = hasContentDescription(compose.activity.getString(R.string.line_art))
-        compose.waitUntil(5_000) { compose.onAllNodes(photo).fetchSemanticsNodes().size == 1 }
-        val left = compose.onNode(photo).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        val right = compose.onNode(drawing).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-        assertTrue(left.right <= right.left && left.center.y == right.center.y)
+        compose.onNode(drawing).assertIsDisplayed()
         label(R.string.open_coloring).performClick()
         awaitEnabled(R.string.done)
     }
@@ -223,7 +219,7 @@ class BookNavigationTest {
             coloringPageFile(photo).writeText("invalid")
             label(R.string.convert_photo).performClick()
             awaitEnabled(R.string.try_again)
-            label(R.string.conversion_image).assertIsDisplayed()
+            label(R.string.conversion_storage).assertIsDisplayed()
             label(R.string.new_photo).assertIsDisplayed()
         }
         openDamagedPage()

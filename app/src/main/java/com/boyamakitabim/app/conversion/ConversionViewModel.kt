@@ -27,11 +27,6 @@ internal sealed interface ConversionState {
     data class Ready(
         val file: File,
         val stages: File? = null,
-        val detail: DrawingDetail = DrawingDetail.MEDIUM,
-        val version: PortraitVersion = PortraitVersion.NATURAL,
-        val versions: Boolean = false,
-        val preparingVariant: Boolean = false,
-        val variantProblem: ConversionProblem? = null,
     ) : ConversionState
 
     data class Failed(val problem: ConversionProblem) : ConversionState
@@ -62,29 +57,9 @@ internal class ConversionViewModel(
                 mutableState.value = ConversionState.Failed(ConversionProblem.MISSING_PHOTO)
             converter is StagedCartoonConverter &&
                 (hasPainting || File(stages, DRAWING_REVISION).isFile) &&
-                DrawingDetail.entries.all { it.page(stages).length() > 0 } -> {
-                val detail =
-                    DrawingDetail.entries.getOrNull(savedState.get<Int>("detail") ?: 1)
-                        ?: DrawingDetail.MEDIUM
-                val versions =
-                    converter is ComparableCartoonConverter && File(stages, DRAWING_REVISION).isFile
-                val version =
-                    if (
-                        versions &&
-                            savedState.get<Boolean>("character") == true &&
-                            detail.page(PortraitVersion.CHARACTER.inRoot(stages)).isFile
-                    )
-                        PortraitVersion.CHARACTER
-                    else PortraitVersion.NATURAL
+                DrawingDetail.MEDIUM.page(stages).length() > 0 ->
                 mutableState.value =
-                    ConversionState.Ready(
-                        detail.page(version.inRoot(stages)),
-                        stages,
-                        detail,
-                        version,
-                        versions,
-                    )
-            }
+                    ConversionState.Ready(DrawingDetail.MEDIUM.page(stages), stages)
             page.isFile &&
                 page.length() > 0 &&
                 (converter !is StagedCartoonConverter || hasPainting) ->
@@ -97,83 +72,6 @@ internal class ConversionViewModel(
 
     fun retry() {
         if (state.value is ConversionState.Failed) source?.let(::convert)
-    }
-
-    fun selectDetail(detail: DrawingDetail) {
-        val ready = state.value as? ConversionState.Ready ?: return
-        val directory = ready.stages ?: return
-        savedState["detail"] = detail.ordinal
-        mutableState.value =
-            ready.copy(file = detail.page(ready.version.inRoot(directory)), detail = detail)
-    }
-
-    fun prepareVariants(character: Boolean? = null) {
-        val render = converter as? ComparableCartoonConverter ?: return
-        val ready = state.value as? ConversionState.Ready ?: return
-        val root = ready.stages ?: return
-        val photo = source ?: return
-        if (!ready.versions || job?.isActive == true) return
-        val selected =
-            when (character) {
-                true -> PortraitVersion.CHARACTER
-                false -> PortraitVersion.NATURAL
-                null -> ready.version
-            }
-        val requested =
-            if (character == null && File(root, "no-face").isFile) listOf(PortraitVersion.PREVIOUS)
-            else if (character == null) listOf(PortraitVersion.PREVIOUS, PortraitVersion.CHARACTER)
-            else listOf(selected)
-        mutableState.value = ready.copy(preparingVariant = true, variantProblem = null)
-        job =
-            viewModelScope.launch {
-                try {
-                    withTimeout(timeoutMs) {
-                        withContext(Dispatchers.IO) {
-                            for (version in requested) {
-                                val target = version.inRoot(root)
-                                if (DrawingDetail.entries.all { it.page(target).length() > 0 })
-                                    continue
-                                if (version == PortraitVersion.NATURAL)
-                                    throw ConversionException(ConversionProblem.INVALID_IMAGE)
-                                val work =
-                                    Files.createTempDirectory(root.toPath(), "variant-").toFile()
-                                try {
-                                    render.prepareVersion(photo, work, version)
-                                    ensureActive()
-                                    if (!photo.isFile || !root.isDirectory)
-                                        throw IOException("Session ended")
-                                    if (target.exists() && !target.deleteRecursively())
-                                        throw IOException("Variant cache")
-                                    publish(work, target)
-                                } finally {
-                                    work.deleteRecursively()
-                                }
-                            }
-                        }
-                    }
-                    val latest = state.value as? ConversionState.Ready ?: return@launch
-                    savedState["character"] = selected == PortraitVersion.CHARACTER
-                    mutableState.value =
-                        latest.copy(
-                            file = latest.detail.page(selected.inRoot(root)),
-                            version = selected,
-                            preparingVariant = false,
-                        )
-                } catch (e: TimeoutCancellationException) {
-                    variantFailed(ConversionProblem.TIMEOUT)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: ConversionException) {
-                    variantFailed(e.problem)
-                } catch (e: IOException) {
-                    variantFailed(ConversionProblem.STORAGE)
-                }
-            }
-    }
-
-    private fun variantFailed(problem: ConversionProblem) {
-        val latest = state.value as? ConversionState.Ready ?: return
-        mutableState.value = latest.copy(preparingVariant = false, variantProblem = problem)
     }
 
     fun startPainting(onReady: () -> Unit) {
@@ -194,10 +92,7 @@ internal class ConversionViewModel(
                             ensureActive()
                             if (!photo.isFile) throw IOException("Session closed")
                             publish(temp, coloringPageFile(photo))
-                            bindPaintLayers(photo,ready.version,ready.detail)
-                            val marker = File(ready.stages, "reference-character")
-                            if (ready.version == PortraitVersion.CHARACTER) marker.createNewFile()
-                            else marker.delete()
+                            bindPaintLayers(photo, PortraitVersion.NATURAL, DrawingDetail.MEDIUM)
                         } finally {
                             temp.delete()
                         }
@@ -212,7 +107,7 @@ internal class ConversionViewModel(
     fun resultUnavailable(file: File) {
         if ((state.value as? ConversionState.Ready)?.file == file) {
             file.delete()
-            mutableState.value = ConversionState.Failed(ConversionProblem.INVALID_IMAGE)
+            mutableState.value = ConversionState.Failed(ConversionProblem.STORAGE)
         }
     }
 
@@ -264,14 +159,8 @@ internal class ConversionViewModel(
                             } finally {
                                 work.deleteRecursively()
                             }
-                            savedState["detail"] = DrawingDetail.MEDIUM.ordinal
-                            savedState["character"] = false
                             mutableState.value =
-                                ConversionState.Ready(
-                                    DrawingDetail.MEDIUM.page(directory),
-                                    directory,
-                                    versions = converter is ComparableCartoonConverter,
-                                )
+                                ConversionState.Ready(DrawingDetail.MEDIUM.page(directory), directory)
                             return@withTimeout
                         }
                         val incoming = converter.convert(photo)
