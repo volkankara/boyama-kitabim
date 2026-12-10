@@ -307,9 +307,9 @@ class LayerGuideDeviceTest {
                                         Color.blue(px[i]) * 29) / 256)
                                     .toByte()
                             }
-                        val face = detector.locate(gray, 384, 384)
-                        heights.put(face?.height()?.toDouble() ?: 0.0)
-                        framingHint(face)
+                        val faces = detector.locate(gray, 384, 384)
+                        heights.put(faces.maxOfOrNull { it.height() }?.toDouble() ?: 0.0)
+                        framingHint(faces)
                     } finally {
                         frame.recycle()
                     }

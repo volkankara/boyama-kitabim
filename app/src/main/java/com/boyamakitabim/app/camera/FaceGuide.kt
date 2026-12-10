@@ -19,23 +19,32 @@ internal enum class GuideHint(val label: Int, val symbol: String) {
     READY(R.string.guide_ready, "✓"),
 }
 
-internal fun framingHint(face: RectF?): GuideHint =
+internal fun framingHint(faces: List<RectF>): GuideHint =
+    when (faces.size) {
+        0 -> GuideHint.FIND
+        1 -> singleFaceHint(faces[0])
+        else ->
+            if (faces.all { it.left >= 0f && it.top >= 0f && it.right <= 1f && it.bottom <= 1f })
+                GuideHint.READY
+            else GuideHint.FIND
+    }
+
+private fun singleFaceHint(face: RectF): GuideHint =
     when {
-        face == null -> GuideHint.FIND
         face.height() < .24f -> GuideHint.CLOSER
         abs(face.centerX() - .50f) > .19f || abs(face.centerY() - .44f) > .18f -> GuideHint.CENTER
         else -> GuideHint.READY
     }
 
 internal interface GuideDetector : AutoCloseable {
-    fun locate(gray: ByteArray, w: Int, h: Int): RectF?
+    fun locate(gray: ByteArray, w: Int, h: Int): List<RectF>
 
     override fun close() {}
 }
 
 /** Offline Android fallback used by the demo and legacy flavours. */
 internal class PlatformGuideDetector : GuideDetector {
-    override fun locate(gray: ByteArray, w: Int, h: Int): RectF? {
+    override fun locate(gray: ByteArray, w: Int, h: Int): List<RectF> {
         val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.RGB_565)
         try {
             val pixels =
@@ -46,16 +55,17 @@ internal class PlatformGuideDetector : GuideDetector {
             bitmap.setPixels(pixels, 0, w, 0, 0, w, h)
             val faces = arrayOfNulls<FaceDetector.Face>(4)
             FaceDetector(w, h, 4).findFaces(bitmap, faces)
-            val face = faces.filterNotNull().maxByOrNull { it.eyesDistance() } ?: return null
-            val pos = PointF()
-            face.getMidPoint(pos)
-            val d = face.eyesDistance()
-            return RectF(
-                (pos.x - 1.16f * d) / w,
-                (pos.y - 1.12f * d) / h,
-                (pos.x + 1.16f * d) / w,
-                (pos.y + 1.75f * d) / h,
-            )
+            return faces.filterNotNull().map { face ->
+                val pos = PointF()
+                face.getMidPoint(pos)
+                val d = face.eyesDistance()
+                RectF(
+                    (pos.x - 1.16f * d) / w,
+                    (pos.y - 1.12f * d) / h,
+                    (pos.x + 1.16f * d) / w,
+                    (pos.y + 1.75f * d) / h,
+                )
+            }
         } finally {
             bitmap.recycle()
         }
