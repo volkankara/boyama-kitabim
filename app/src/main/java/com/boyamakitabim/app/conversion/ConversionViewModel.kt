@@ -93,6 +93,8 @@ internal class ConversionViewModel(
                             if (!photo.isFile) throw IOException("Session closed")
                             publish(temp, coloringPageFile(photo))
                             bindPaintLayers(photo, PortraitVersion.NATURAL, DrawingDetail.MEDIUM)
+                            // Legacy 1.9.0 marker; ColoringScreen still reads it until PR 3 removes the reader.
+                            File(stagesDirectory(photo), "reference-character").delete()
                         } finally {
                             temp.delete()
                         }

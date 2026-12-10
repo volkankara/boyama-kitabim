@@ -25,8 +25,12 @@ internal enum class ConversionProblem { OFFLINE, TIMEOUT, SERVER, BUSY, NO_PERSO
 
 /** Fotoğraftan kaynaklanan sorunlarda aynı fotoğrafla tekrar denemek işe yaramaz. */
 internal val ConversionProblem.retryable: Boolean
-    get() = this != ConversionProblem.NO_PERSON && this != ConversionProblem.INVALID_IMAGE &&
-        this != ConversionProblem.MISSING_PHOTO
+    get() = when (this) {
+        ConversionProblem.NO_PERSON, ConversionProblem.INVALID_IMAGE, ConversionProblem.MISSING_PHOTO -> false
+        ConversionProblem.OFFLINE, ConversionProblem.TIMEOUT, ConversionProblem.SERVER, ConversionProblem.BUSY,
+        ConversionProblem.CONNECTION, ConversionProblem.CONFIGURATION, ConversionProblem.INTERRUPTED,
+        ConversionProblem.STORAGE, ConversionProblem.DEVICE -> true
+    }
 
 internal class ConversionException(val problem: ConversionProblem, cause: Throwable? = null) :
     IOException(problem.name, cause)

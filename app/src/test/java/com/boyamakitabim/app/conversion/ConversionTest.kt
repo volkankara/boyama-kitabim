@@ -207,4 +207,25 @@ class ConversionTest {
             assertEquals(ConversionState.Failed(ConversionProblem.STORAGE), model.state.value)
         } finally { Dispatchers.resetMain() }
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun startingToPaintRemovesTheLegacyCharacterMarker() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        try {
+            val converter = object : StagedCartoonConverter {
+                override suspend fun prepare(photo: File, directory: File) {
+                    DrawingDetail.entries.forEach { it.page(directory).writeText(it.name) }
+                }
+            }
+            val photo = folder.newFile("camera.jpg")
+            val model = ConversionViewModel(converter, SavedStateHandle())
+            model.open(photo)
+            withTimeout(5000) { model.state.first { it !is ConversionState.Loading } }
+            val marker = File(stagesDirectory(photo), "reference-character").apply { writeText("") }
+            var started = false
+            model.startPainting { started = true }
+            withTimeout(5000) { while (!started) delay(10) }
+            assertFalse(marker.exists())
+        } finally { Dispatchers.resetMain() }
+    }
 }

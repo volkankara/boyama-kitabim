@@ -14,6 +14,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.SavedStateHandle
 import com.boyamakitabim.app.conversion.coloringPageFile
@@ -308,5 +310,48 @@ class BookNavigationTest {
         compose.waitUntil(15_000) { compose.onAllNodes(message).fetchSemanticsNodes().isNotEmpty() }
         awaitEnabled(R.string.open_coloring)
         assertEquals(old, book.camera.value.photo)
+
+        // The notice must not cover the button it tells the child to use: a real touch reaches it.
+        label(R.string.pick_another_photo).performTouchInput { click() }
+        compose.waitForIdle()
+        compose.onAllNodes(message).assertCountEquals(0)
+
+        // A stale error must not come back after coloring and returning.
+        importGalleryPhoto("missing")
+        compose.waitUntil(15_000) { compose.onAllNodes(message).fetchSemanticsNodes().isNotEmpty() }
+        awaitEnabled(R.string.open_coloring)
+        label(R.string.open_coloring).performClick()
+        awaitEnabled(R.string.done)
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        label(R.string.confirm_leave).assertIsDisplayed()
+        label(R.string.cancel).performClick()
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
+        label(R.string.delete_painting).performClick()
+        awaitEnabled(R.string.open_coloring)
+        compose.onAllNodes(message).assertCountEquals(0)
+    }
+
+    @Test
+    fun topBarBackFromResultReturnsToCameraAndDeletesThePhoto() {
+        val photo = preparePhoto()
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
+        awaitEnabled(R.string.open_settings)
+        assertFalse(photo.exists())
+        compose.waitForIdle(); label(R.string.open_coloring).assertDoesNotExist()
+    }
+
+    @Test
+    fun tapRightAfterReturningFromColoringOpensItAgainOnce() {
+        preparePhoto()
+        openColoring()
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
+        label(R.string.delete_painting).performClick()
+        awaitEnabled(R.string.open_coloring)
+        label(R.string.open_coloring).performClick()
+        awaitEnabled(R.string.done)
+        compose.onNodeWithContentDescription(compose.activity.getString(R.string.go_back)).performClick()
+        label(R.string.delete_painting).performClick()
+        awaitEnabled(R.string.open_coloring)
+        label(R.string.done).assertDoesNotExist()
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +15,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -61,52 +66,62 @@ internal fun ConversionPreview(
     onNewPhoto: () -> Unit,
     @StringRes newPhotoLabel: Int,
     onBack: () -> Unit,
+    @StringRes notice: Int?,
     onInspect: (() -> Unit)?,
 ) {
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = { BookTopBar(onBack) },
     ) { insets ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(insets)
-                .widthIn(max = 840.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.comparison_ready),
-                modifier = Modifier.semantics { heading() }.then(if (onInspect != null)
-                    Modifier.combinedClickable(onLongClickLabel = stringResource(R.string.drawing_stages),
-                        onLongClick = onInspect, onClick = {}) else Modifier),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Surface(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                shape = MaterialTheme.shapes.small,
-                color = Color.White,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        BoxWithConstraints(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
+            // The drawing takes the free height; on a short screen it keeps a minimum and the column scrolls.
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 840.dp)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Box(Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) {
-                    if (drawing != null) {
-                        Image(drawing, stringResource(R.string.line_art), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                    } else {
-                        CircularProgressIndicator()
+                Text(
+                    text = stringResource(R.string.comparison_ready),
+                    modifier = Modifier.semantics { heading() }.then(if (onInspect != null)
+                        Modifier.combinedClickable(onLongClickLabel = stringResource(R.string.drawing_stages),
+                            onLongClick = onInspect, onClick = {}) else Modifier),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Surface(
+                    modifier = Modifier.fillMaxWidth().weight(1f).layout { measurable, constraints ->
+                        val height = maxOf(constraints.maxHeight, 200.dp.roundToPx())
+                        val placeable = measurable.measure(Constraints.fixed(constraints.maxWidth, height))
+                        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+                    },
+                    shape = MaterialTheme.shapes.small,
+                    color = Color.White,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Box(Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) {
+                        if (drawing != null) {
+                            Image(drawing, stringResource(R.string.line_art), Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                        } else {
+                            CircularProgressIndicator()
+                        }
                     }
                 }
-            }
-            Button(
-                onClick = onContinue,
-                enabled = drawing != null,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                shape = MaterialTheme.shapes.large,
-            ) {
-                Text(stringResource(R.string.open_coloring))
-            }
-            OutlinedButton(onNewPhoto, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(newPhotoLabel))
+                PhotoNotice(notice)
+                Button(
+                    onClick = onContinue,
+                    enabled = drawing != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    shape = MaterialTheme.shapes.large,
+                ) {
+                    Text(stringResource(R.string.open_coloring))
+                }
+                OutlinedButton(onNewPhoto, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Text(stringResource(newPhotoLabel))
+                }
             }
         }
     }

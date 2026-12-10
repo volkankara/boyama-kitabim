@@ -91,6 +91,10 @@ internal class BookViewModel(application: Application, private val savedState: S
         }
     }
 
+    fun clearError() {
+        mutableCamera.value = camera.value.copy(error = null)
+    }
+
     fun pickerUnavailable() {
         mutableCamera.value = camera.value.copy(error = R.string.gallery_picker_unavailable)
     }

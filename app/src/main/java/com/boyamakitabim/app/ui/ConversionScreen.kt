@@ -37,10 +37,7 @@ internal fun ConversionScreen(
     onNewPhoto: () -> Unit,
     onBack: () -> Unit,
 ) {
-    Box(Modifier.fillMaxSize()) {
-        ConversionContent(model, photo, fromGallery, replacing, onContinue, onNewPhoto, onBack)
-        Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(16.dp)) { PhotoNotice(notice) }
-    }
+    ConversionContent(model, photo, fromGallery, replacing, notice, onContinue, onNewPhoto, onBack)
 }
 
 @Composable
@@ -49,6 +46,7 @@ private fun ConversionContent(
     photo: File,
     fromGallery: Boolean,
     replacing: Boolean,
+    @StringRes notice: Int?,
     onContinue: () -> Unit,
     onNewPhoto: () -> Unit,
     onBack: () -> Unit,
@@ -65,6 +63,7 @@ private fun ConversionContent(
             onNewPhoto = onNewPhoto,
             newPhotoLabel = if (fromGallery) R.string.pick_another_photo else R.string.retake,
             onBack = onBack,
+            notice = notice,
             onInspect = if (BuildConfig.DEBUG && result.stages != null) {{ inspect = true }} else null,
         )
         if (inspect && result.stages != null)
@@ -111,6 +110,7 @@ private fun ConversionContent(
                         style = MaterialTheme.typography.bodyLarge,
                     )
                 }
+                PhotoNotice(notice)
             }
         }
     }

@@ -129,6 +129,7 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                     ConversionViewModel(createCartoonConverter(context), createSavedStateHandle())
                 }
                 val back = dropUnlessStarted {
+                    book.clearError()
                     model.cancel()
                     book.discardPhoto()
                     navigation.popBackStack(Routes.CAMERA, inclusive = false)
@@ -141,6 +142,7 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                     }
                 }
                 val newPhoto = if (camera.fromGallery) dropUnlessStarted {
+                    book.clearError()
                     try {
                         picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                     } catch (_: ActivityNotFoundException) { book.pickerUnavailable() }
@@ -148,9 +150,10 @@ internal fun BookNavHost(book: BookViewModel = viewModel(), painter: PaintingVie
                 LaunchedEffect(photo) { model.open(photo) }
                 ConversionScreen(model = model, photo = photo, fromGallery = camera.fromGallery,
                     replacing = camera.capturing, notice = camera.error, onBack = back, onNewPhoto = newPhoto,
-                    onContinue = dropUnlessResumed {
+                    onContinue = dropUnlessStarted {
+                        book.clearError()
                         book.rememberDraft(Routes.COLORING)
-                        navigation.navigate(Routes.COLORING)
+                        navigation.navigate(Routes.COLORING) { launchSingleTop = true }
                     })
             }
         }
