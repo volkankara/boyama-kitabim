@@ -26,5 +26,5 @@ internal enum class ConversionProblem { OFFLINE, TIMEOUT, SERVER, BUSY, NO_PERSO
 internal class ConversionException(val problem: ConversionProblem, cause: Throwable? = null) :
     IOException(problem.name, cause)
 
-internal const val CONVERSION_TIMEOUT_MS = 60_000L
+internal const val CONVERSION_TIMEOUT_MS = 120_000L
 
