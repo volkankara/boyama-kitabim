@@ -18,7 +18,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import DrawingEngine
-from openai_engine import OpenAIEngine
+from openai_engine import PROMPT, OpenAIEngine
 from serve import LIMIT, LocalNetwork, make_app
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -77,7 +77,7 @@ class ServiceTest(unittest.IsolatedAsyncioTestCase):
     async def test_two_requests_never_share_the_inference_buffers(self):
         started, release = threading.Event(), threading.Event()
         class HeldEngine:
-            def render(self, _photo, _prompt):
+            def render(self, _photo):
                 started.set()
                 release.wait(timeout=8)
                 return b"complete"
@@ -95,7 +95,7 @@ class ServiceTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_public_server_converts_only_with_the_app_token(self):
         class Fixed:
-            def render(self, _photo, _prompt):
+            def render(self, _photo):
                 return b"complete"
         public = TestClient(TestServer(make_app(Fixed(), None, "app-token")))
         async with public:
@@ -124,5 +124,6 @@ class ServiceTest(unittest.IsolatedAsyncioTestCase):
             sent = openai.call_args_list[0].args[0]
             self.assertEqual(sent.get_header("Authorization"), "Bearer test-key")
             body = json.loads(sent.data)
-            self.assertEqual(body["prompt"], "Generate a coloring page.")
+            # The server draws in its own style whatever prompt an app sends.
+            self.assertEqual(body["prompt"], PROMPT)
             self.assertTrue(body["images"][0]["image_url"].startswith("data:image/jpeg;base64,/9j/"))

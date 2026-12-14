@@ -9,13 +9,30 @@ from urllib.request import Request, urlopen
 
 from PIL import Image, ImageOps
 
-from engine import InvalidPhoto, decode_photo
+from engine import decode_photo
 
 URL = "https://api.openai.com/v1/images/edits"
 MODEL = "gpt-image-2.6-sunburst"
 TIMEOUT = 100
 # The app's access token ships inside the app, so the bill is capped here as well.
 DAILY_LIMIT = 300
+# The style lives here, not in the apps, so that it changes for every installed app at once.
+PROMPT = """Turn this photo into a coloring book page for children.
+
+Draw what the photo actually shows. Keep the same main subject, the same number of people, animals and objects, and their poses and arrangement. Never add a person, an animal or an object that is not in the photo.
+
+If the photo shows a person, draw them as a friendly, simplified cartoon character with a slightly larger head and eyes, keeping their recognizable features: hairstyle, face shape, clothing and pose. Draw glasses, hats or beards only when the photo shows them.
+If the photo shows an animal, an object or a scene, draw that same subject in the same friendly, simplified style.
+
+Line art rules:
+- Pure black outlines on a pure white background, nothing else
+- Thick, clean, uniform lines; every shape fully closed with no gaps
+- No color, no gray, no shading, no hatching, no gradients, no textures
+- Large, simple areas that are easy to fill; avoid tiny details
+- Remove the original background, or replace it with 2-3 very simple shapes
+- Whole subject centered, with a white margin around it
+- Portrait orientation
+- No text, no watermark, no frame"""
 
 
 class Unavailable(Exception):
@@ -33,11 +50,9 @@ class OpenAIEngine:
         self.key = key
         self.day, self.used = date.today(), 0
 
-    def render(self, jpeg: bytes, prompt: str) -> bytes:
+    def render(self, jpeg: bytes) -> bytes:
         upright = BytesIO()
         Image.fromarray(decode_photo(jpeg)).save(upright, format="JPEG", quality=90)
-        if not prompt:
-            raise InvalidPhoto()
         if self.day != date.today():
             self.day, self.used = date.today(), 0
         if self.used >= DAILY_LIMIT:
@@ -45,7 +60,7 @@ class OpenAIEngine:
             raise Unavailable()
         self.used += 1
         photo = "data:image/jpeg;base64," + base64.b64encode(upright.getvalue()).decode("ascii")
-        body = {"model": MODEL, "prompt": prompt, "images": [{"image_url": photo}], "size": "1024x1536",
+        body = {"model": MODEL, "prompt": PROMPT, "images": [{"image_url": photo}], "size": "1024x1536",
                 "quality": "medium", "background": "opaque", "output_format": "png"}
         request = Request(URL, json.dumps(body).encode(), {
             "Authorization": "Bearer " + self.key, "Content-Type": "application/json"})

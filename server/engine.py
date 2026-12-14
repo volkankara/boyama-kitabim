@@ -78,7 +78,7 @@ class DrawingEngine:
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
         return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
 
-    def render(self, jpeg: bytes, _prompt: str = "") -> bytes:
+    def render(self, jpeg: bytes) -> bytes:
         rgb = decode_photo(jpeg)
         if cv2.meanStdDev(rgb)[1].max() < 3:
             raise NoPerson()

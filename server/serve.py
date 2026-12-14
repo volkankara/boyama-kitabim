@@ -79,7 +79,7 @@ class LocalNetwork:
                 await dns.async_close()
 
 
-def read_form(content_type: str, body: bytes) -> tuple[bytes, str]:
+def read_jpeg(content_type: str, body: bytes) -> bytes:
     if len(content_type) > 512 or "\r" in content_type or "\n" in content_type:
         raise InvalidPhoto()
     message = BytesParser(policy=policy.default).parsebytes(
@@ -95,9 +95,7 @@ def read_form(content_type: str, body: bytes) -> tuple[bytes, str]:
     photo = photos[0].get_payload(decode=True)
     if not photo or not photo.startswith(b"\xff\xd8"):
         raise InvalidPhoto()
-    prompts = [p for p in parts if p.get_param("name", header="content-disposition") == "prompt"]
-    prompt = prompts[0].get_content() if len(prompts) == 1 and prompts[0].get_content_type() == "text/plain" else ""
-    return photo, prompt[:4000]
+    return photo
 
 
 def make_app(engine, network, token=None, slots=1):
@@ -123,8 +121,8 @@ def make_app(engine, network, token=None, slots=1):
         async with slot:
             try:
                 body = await asyncio.wait_for(request.read(), timeout=12)
-                jpeg, prompt = read_form(request.headers["Content-Type"], body)
-                png = await asyncio.to_thread(engine.render, jpeg, prompt)
+                jpeg = read_jpeg(request.headers["Content-Type"], body)
+                png = await asyncio.to_thread(engine.render, jpeg)
             except TimeoutError:
                 return web.json_response({"error": "upload_timeout"}, status=408)
             except (InvalidPhoto, UnicodeError):

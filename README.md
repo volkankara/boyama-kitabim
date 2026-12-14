@@ -102,7 +102,7 @@ Android SDK Platform 37 ve JDK 17 kullanılır. Android Studio’da `offlineDebu
 
 ## Arşivdeki 1.0 sürümünün HTTPS sözleşmesi
 
-Uygulama, `BuildConfig.CARTOON_SERVER_URL` adresine `multipart/form-data` ile `POST` gönderir. `photo` alanında EXIF yönü düzeltilmiş JPEG, `prompt` alanında `CartoonPrompt.kt` içindeki stil tanımı bulunur. Bu sunucu tek bir boyama stili uygular. Stil, model ve çizgi işleme ayarlarıyla belirlenir.
+Uygulama, `BuildConfig.CARTOON_SERVER_URL` adresine `multipart/form-data` ile `POST` gönderir. `photo` alanında EXIF yönü düzeltilmiş JPEG, `prompt` alanında `CartoonPrompt.kt` içindeki stil tanımı bulunur. Bu sunucu `prompt` alanını kullanmaz ve tek bir boyama stili uygular. OpenAI ile çizerken stil `server/openai_engine.py` içindeki tariftir; fotoğrafta ne varsa (kişi, hayvan, nesne) onu çizer. Yerel modellerde stil, model ve çizgi işleme ayarlarıyla belirlenir ve fotoğrafta kişi aranır.
 
 Başarı yanıtı ham `image/png` verisidir. `422` kişi seçilemediğini, `429` sunucunun meşgul olduğunu bildirir. Mobil istemcinin zaman aşımı 2 dakikadır. `GET /health` modeller yüklendikten sonra hazır durumunu döndürür. Sistem tarafından güvenilen bir sertifika kullanan başka bir HTTPS sunucusu, Gradle özelliği veya ortam değişkeni olarak `CARTOON_SERVER_URL` ile seçilebilir.
 
