@@ -1,0 +1,13 @@
+[Unit]
+Description=Boyama Kitabim conversion server
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/boyama/current/server
+ExecStart=%h/boyama/current/venv/bin/python -u serve.py --home %h/boyama --public
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

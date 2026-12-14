@@ -64,6 +64,28 @@ Kurucu, kullanıcıya ait `%LOCALAPPDATA%\BoyamaKitabim\Server` dizinine Python 
 
 Sunucu 18443 numaralı bağlantı noktasında yerel alt ağdan ve bilgisayarın kendisinden istek kabul eder. APK, kendisine eşlenmiş sunucu adını ve sertifikasını doğrular. Sunucu adı mDNS ile duyurulur. Uygulama, adı çözemeyen ağlarda kurulum sırasındaki yerel IP adresini de kullanır. Özel anahtarlar bilgisayardaki kullanıcıya özel `identity` dizinindedir. Kurucu, Android derlemesi için gereken genel sertifikayı, adı ve son IP adresini `server/connection.properties` dosyasına yazar. Yeni bir bilgisayarla eşleme için orada kurulumu çalıştırıp canlı APK’yı yeniden derleyin.
 
+## Depo yapısı
+
+| Dizin | İçerik |
+|---|---|
+| `app/` | Android uygulaması. `offline` (cihazdaki modeller), `demo` (örnek çizim) ve `live` (sunucu) sürümleri |
+| `ios/` | iOS uygulaması (SwiftUI). Şablon çizimlerini, metinleri ve sunucu eşlemesini derleme sırasında `app/` ve `server/` altından alır |
+| `phone-server/` | Aynı telefonda çalışan Boyama Sunucusu uygulaması |
+| `server/` | Dönüştürme sunucusu (Python), testleri ve `deploy/` altında dağıtım betikleri |
+| `docs/` | Teknik belgeler. Dağıtım ve güncelleme: [docs/DAGITIM.md](docs/DAGITIM.md) |
+
+## İnternetteki sunucu ve OpenAI
+
+Aynı sunucu, `--public` ile yerel ağ yerine internete hizmet verir. Bu kipte her dönüştürme isteği uygulamaya gömülü erişim anahtarını `Authorization: Bearer` başlığında taşımalıdır. Sunucu dizininde `openai.key` dosyası varsa çizimi OpenAI görsel modeli hazırlar, yoksa bilgisayardaki modeller kullanılır. Model adı ve günlük çizim sınırı `server/openai_engine.py` içindedir.
+
+```sh
+server/deploy/deploy.sh boyama@SUNUCU_IP
+```
+
+Betik, o anki commit'i sudo yetkisi olmayan kullanıcının ev dizinine kurar, servisi yeniden başlatır ve eşlemeyi `server/production.properties` dosyasına indirir. Yeni sürüm yanıt vermezse bir önceki sürüme kendiliğinden döner. Kurulum, güncelleme ve geri dönüş adımları [docs/DAGITIM.md](docs/DAGITIM.md) içindedir. Sertifika sunucunun IP adresi içindir ve uygulamalar yalnızca bu sunucunun sertifika yetkilisine güvenir.
+
+Bu sürümde fotoğraf OpenAI’a iletilir ve onay ekranı bunu söyler. Çocuk fotoğrafları göndermeden önce OpenAI kullanım koşullarındaki yaş sınırlarını kontrol edin.
+
 ## Android derlemesi ve testler
 
 Android SDK Platform 37 ve JDK 17 kullanılır. Android Studio’da `offlineDebug` cihazdaki modelleri, `demoDebug` test çizimini kullanır. `targetAbi` verilmediğinde çevrimdışı derleme desteklenen işlemci mimarilerini içerir.
@@ -82,6 +104,6 @@ Android SDK Platform 37 ve JDK 17 kullanılır. Android Studio’da `offlineDebu
 
 Uygulama, `BuildConfig.CARTOON_SERVER_URL` adresine `multipart/form-data` ile `POST` gönderir. `photo` alanında EXIF yönü düzeltilmiş JPEG, `prompt` alanında `CartoonPrompt.kt` içindeki stil tanımı bulunur. Bu sunucu tek bir boyama stili uygular. Stil, model ve çizgi işleme ayarlarıyla belirlenir.
 
-Başarı yanıtı ham `image/png` verisidir. `422` kişi seçilemediğini, `429` sunucunun meşgul olduğunu bildirir. Mobil istemcinin zaman aşımı 60 saniyedir. `GET /health` modeller yüklendikten sonra hazır durumunu döndürür. Sistem tarafından güvenilen bir sertifika kullanan başka bir HTTPS sunucusu, Gradle özelliği veya ortam değişkeni olarak `CARTOON_SERVER_URL` ile seçilebilir.
+Başarı yanıtı ham `image/png` verisidir. `422` kişi seçilemediğini, `429` sunucunun meşgul olduğunu bildirir. Mobil istemcinin zaman aşımı 2 dakikadır. `GET /health` modeller yüklendikten sonra hazır durumunu döndürür. Sistem tarafından güvenilen bir sertifika kullanan başka bir HTTPS sunucusu, Gradle özelliği veya ortam değişkeni olarak `CARTOON_SERVER_URL` ile seçilebilir.
 
 Çevrimdışı cihaz testleri beş kamuya açık portre kullanır. JPEG dosyaları Android test APK’sına eklenir. Ruth Bader Ginsburg portresini ABD Yüksek Mahkemesi için Steve Petteway çekmiştir. [Astronot portresi](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut) · [Grace Hopper](https://github.com/matplotlib/matplotlib/blob/v3.10.3/lib/matplotlib/mpl-data/sample_data/grace_hopper.jpg) · [Ruth Bader Ginsburg](https://commons.wikimedia.org/wiki/File:Ruth_Bader_Ginsburg_2016_portrait.jpg) · [Chris Hadfield](https://commons.wikimedia.org/wiki/File:Chris_Hadfield_2011.jpg) · [Mae Jemison](https://www.nasa.gov/former-astronaut-mae-c-jemison/)
