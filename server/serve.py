@@ -1,6 +1,7 @@
 """Private HTTPS endpoint. Request bodies, portraits and PNGs stay in memory."""
 import argparse
 import asyncio
+import hmac
 import ipaddress
 import logging
 import socket
@@ -16,6 +17,7 @@ from zeroconf import IPVersion, ServiceInfo
 from zeroconf.asyncio import AsyncZeroconf
 
 from engine import DrawingEngine, InvalidPhoto, NoPerson
+from openai_engine import OpenAIEngine, TimedOut, Unavailable
 
 PORT = 18443
 LIMIT = 4 * 1024 * 1024
@@ -77,7 +79,7 @@ class LocalNetwork:
                 await dns.async_close()
 
 
-def read_jpeg(content_type: str, body: bytes) -> bytes:
+def read_form(content_type: str, body: bytes) -> tuple[bytes, str]:
     if len(content_type) > 512 or "\r" in content_type or "\n" in content_type:
         raise InvalidPhoto()
     message = BytesParser(policy=policy.default).parsebytes(
@@ -93,21 +95,27 @@ def read_jpeg(content_type: str, body: bytes) -> bytes:
     photo = photos[0].get_payload(decode=True)
     if not photo or not photo.startswith(b"\xff\xd8"):
         raise InvalidPhoto()
-    return photo
+    prompts = [p for p in parts if p.get_param("name", header="content-disposition") == "prompt"]
+    prompt = prompts[0].get_content() if len(prompts) == 1 and prompts[0].get_content_type() == "text/plain" else ""
+    return photo, prompt[:4000]
 
 
-def make_app(engine, network):
-    slot = asyncio.Semaphore(1)
+def make_app(engine, network, token=None, slots=1):
+    """Without a network every address is served, and each conversion needs the app's access token."""
+    slot = asyncio.Semaphore(slots)
 
     @web.middleware
     async def private_access(request, handler):
-        if not request.remote or not network.allows(request.remote):
+        if network and (not request.remote or not network.allows(request.remote)):
             return web.Response(status=403)
         response = await handler(request)
         response.headers["Cache-Control"] = "no-store"
         return response
 
     async def convert(request):
+        if token and not hmac.compare_digest(request.headers.get("Authorization", "").encode(),
+                                             b"Bearer " + token.encode()):
+            return web.json_response({"error": "unauthorized"}, status=401)
         if slot.locked():
             return web.json_response({"error": "busy"}, status=429, headers={"Retry-After": "2"})
         if request.content_type != "multipart/form-data":
@@ -115,18 +123,22 @@ def make_app(engine, network):
         async with slot:
             try:
                 body = await asyncio.wait_for(request.read(), timeout=12)
-                jpeg = read_jpeg(request.headers["Content-Type"], body)
-                png = await asyncio.to_thread(engine.render, jpeg)
+                jpeg, prompt = read_form(request.headers["Content-Type"], body)
+                png = await asyncio.to_thread(engine.render, jpeg, prompt)
             except TimeoutError:
                 return web.json_response({"error": "upload_timeout"}, status=408)
             except (InvalidPhoto, UnicodeError):
                 return web.json_response({"error": "invalid_photo"}, status=400)
             except NoPerson:
                 return web.json_response({"error": "person_not_found"}, status=422)
+            except TimedOut:
+                return web.json_response({"error": "drawing_timeout"}, status=504)
+            except Unavailable:
+                return web.json_response({"error": "drawing_unavailable"}, status=502)
             return web.Response(body=png, content_type="image/png")
 
     async def health(_request):
-        return web.json_response({"status": "ready", "model": "informative-drawings", "version": 1})
+        return web.json_response({"status": "ready", "model": engine.model, "version": 1})
 
     app = web.Application(client_max_size=LIMIT, middlewares=[private_access])
     app.router.add_get("/health", health)
@@ -137,21 +149,30 @@ def make_app(engine, network):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--home", type=Path, required=True)
-    home = parser.parse_args().home
+    parser.add_argument("--public", action="store_true", help="Serve the internet instead of the local network.")
+    options = parser.parse_args()
+    home = options.home
     identity = home / "identity"
-    network = LocalNetwork((identity / "hostname").read_text().strip())
-    app = make_app(DrawingEngine(home / "models"), network)
+    key = home / "openai.key"
+    # OpenAI draws when its key is installed; otherwise the models on this computer do.
+    engine = OpenAIEngine(key.read_text().strip()) if key.is_file() else DrawingEngine(home / "models")
+    slots = 4 if key.is_file() else 1
+    if options.public:
+        app = make_app(engine, None, (identity / "token").read_text().strip(), slots)
+    else:
+        network = LocalNetwork((identity / "hostname").read_text().strip())
+        app = make_app(engine, network, slots=slots)
 
-    async def discovery(_app):
-        worker = asyncio.create_task(network.advertise())
-        try:
-            yield
-        finally:
-            worker.cancel()
-            with suppress(asyncio.CancelledError):
-                await worker
+        async def discovery(_app):
+            worker = asyncio.create_task(network.advertise())
+            try:
+                yield
+            finally:
+                worker.cancel()
+                with suppress(asyncio.CancelledError):
+                    await worker
 
-    app.cleanup_ctx.append(discovery)
+        app.cleanup_ctx.append(discovery)
     tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     tls.minimum_version = ssl.TLSVersion.TLSv1_2
     tls.load_cert_chain(identity / "server.pem", identity / "server-key.pem")

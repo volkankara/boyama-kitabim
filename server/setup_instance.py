@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import ipaddress
 from pathlib import Path
+import secrets
 import ssl
 from urllib.request import urlopen
 
@@ -70,7 +71,7 @@ def certificate(name, issuer_name, public_key, days):
             .not_valid_after(now + timedelta(days=days)))
 
 
-def identity(directory):
+def identity(directory, public=None):
     directory.mkdir(parents=True, exist_ok=True)
     ca_file, key_file = directory / "ca.pem", directory / "ca-key.pem"
     if ca_file.exists():
@@ -87,16 +88,18 @@ def identity(directory):
               .sign(key, hashes.SHA256()))
         write_atomic(key_file, key_bytes(key))
         write_atomic(ca_file, ca.public_bytes(serialization.Encoding.PEM))
-    host = "boyama-" + ca.fingerprint(hashes.SHA256()).hex()[:10] + ".local"
+    host = public or "boyama-" + ca.fingerprint(hashes.SHA256()).hex()[:10] + ".local"
+    address = x509.IPAddress(ipaddress.ip_address(public)) if public else x509.DNSName(host)
     leaf = directory / "server.pem"
     leaf_key = directory / "server-key.pem"
     if (not leaf.is_file() or not leaf_key.is_file() or
             x509.load_pem_x509_certificate(leaf.read_bytes()).not_valid_after_utc < datetime.now(timezone.utc) + timedelta(days=30)):
         service_key = ec.generate_private_key(ec.SECP256R1())
         name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, host)])
-        signed = (certificate(name, ca.subject, service_key.public_key(), 825)
+        # Apple devices reject a server certificate valid for more than 825 days, counting the day before today.
+        signed = (certificate(name, ca.subject, service_key.public_key(), 824)
                   .add_extension(x509.BasicConstraints(ca=False, path_length=None), True)
-                  .add_extension(x509.SubjectAlternativeName([x509.DNSName(host), x509.IPAddress(ipaddress.ip_address("127.0.0.1"))]), False)
+                  .add_extension(x509.SubjectAlternativeName([address, x509.IPAddress(ipaddress.ip_address("127.0.0.1"))]), False)
                   .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), False)
                   .add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(key.public_key()), False)
                   .sign(key, hashes.SHA256()))
@@ -112,13 +115,20 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--home", type=Path, required=True)
     args.add_argument("--connection", type=Path, required=True)
+    args.add_argument("--public-ip", help="Pair the apps with this internet address instead of the local network.")
     options = args.parse_args()
     install_models(options.home / "models")
-    host, ca = identity(options.home / "identity")
-    lan = current_lan()
-    if not lan:
-        raise RuntimeError("Yerel ağ adresi bulunamadı. Wi-Fi veya Ethernet bağlantısını kontrol edin.")
-    settings = f"endpoint=https://{host}:{PORT}/v1/convert\nfallbackIp={lan.ip}\npublicCa={ca}\n"
+    host, ca = identity(options.home / "identity", options.public_ip)
+    if options.public_ip:
+        token = options.home / "identity/token"
+        if not token.is_file():
+            write_atomic(token, secrets.token_urlsafe(32).encode())
+        settings = f"endpoint=https://{host}:{PORT}/v1/convert\npublicCa={ca}\ntoken={token.read_text()}\n"
+    else:
+        lan = current_lan()
+        if not lan:
+            raise RuntimeError("Yerel ağ adresi bulunamadı. Wi-Fi veya Ethernet bağlantısını kontrol edin.")
+        settings = f"endpoint=https://{host}:{PORT}/v1/convert\nfallbackIp={lan.ip}\npublicCa={ca}\n"
     write_atomic(options.connection, settings.encode("ascii"))
     print(f"HTTPS endpoint: https://{host}:{PORT}/v1/convert")
 

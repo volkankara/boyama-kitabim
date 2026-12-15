@@ -1,10 +1,50 @@
+# Derleme çıktıları ve kurulabilir paketler
 .gradle/
 .kotlin/
-.idea/
 **/build/
 /outputs/
-local.properties
-/server/connection.properties
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+DerivedData/
+
+# Bağımlılıklar ve önbellekler
+node_modules/
+.venv/
+venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE ve işletim sistemi
+.idea/
 *.iml
+.vscode/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+Thumbs.db
+
+# Yerel ayarlar, eşlemeler ve gizli bilgiler
+local.properties
+.env
+.env.*
+!.env.example
+/server/connection.properties
+/server/production.properties
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Günlükler, yedekler, yerel veritabanları ve bellek dökümleri
+*.log
+*.bak
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
 *.hprof

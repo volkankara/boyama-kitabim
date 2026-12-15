@@ -24,7 +24,9 @@ internal fun ConsentGate(content: @Composable () -> Unit) {
     val activity = LocalActivity.current
     val prefs = remember { context.getSharedPreferences("photo_consent", Context.MODE_PRIVATE) }
     val demo = BuildConfig.DEMO_MODE
-    val consentKey = if (demo) "demo.v1" else "device.v1"
+    val onDevice = BuildConfig.ON_DEVICE
+    val local = BuildConfig.LOCAL_SERVER
+    val consentKey = if (demo) "demo.v1" else if (onDevice) "device.v1" else if (local) "local.v1" else "server.v2"
     var accepted by remember(consentKey) { mutableStateOf(prefs.getBoolean(consentKey, false)) }
     if (accepted) {
         content()
@@ -40,7 +42,8 @@ internal fun ConsentGate(content: @Composable () -> Unit) {
                     Image(painterResource(R.drawable.ic_book), null, Modifier.size(80.dp))
                 }
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
-                val notice = if (demo) R.string.consent_demo else R.string.consent_device
+                val notice = if (demo) R.string.consent_demo else if (onDevice) R.string.consent_device
+                    else if (local) R.string.consent_local else R.string.consent_server
                 Text(stringResource(notice),
                     style = MaterialTheme.typography.bodyLarge)
                 Button(onClick = {

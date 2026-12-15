@@ -56,6 +56,8 @@ def face_shape(ink: np.ndarray, face: np.ndarray) -> np.ndarray:
 
 
 class DrawingEngine:
+    model = "informative-drawings"
+
     def __init__(self, models: Path):
         options = ort.SessionOptions()
         options.intra_op_num_threads = 4
@@ -76,7 +78,7 @@ class DrawingEngine:
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
         return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
 
-    def render(self, jpeg: bytes) -> bytes:
+    def render(self, jpeg: bytes, _prompt: str = "") -> bytes:
         rgb = decode_photo(jpeg)
         if cv2.meanStdDev(rgb)[1].max() < 3:
             raise NoPerson()

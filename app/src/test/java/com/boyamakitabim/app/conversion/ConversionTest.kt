@@ -135,17 +135,17 @@ class ConversionTest {
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    @Test fun timesOutAtSixtySecondsAndOnlyExplicitRetryStartsASecondRequest() = runTest {
+    @Test fun timesOutAtTwoMinutesAndOnlyExplicitRetryStartsASecondRequest() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {
             val photo = folder.newFile("photo.jpg")
             var calls = 0
-            val converter = CartoonConverter { calls++; delay(65_000); throw AssertionError("Timeout was ignored") }
+            val converter = CartoonConverter { calls++; delay(125_000); throw AssertionError("Timeout was ignored") }
             val saved = SavedStateHandle()
             val model = ConversionViewModel(converter, saved)
             model.open(photo)
             model.open(photo)
-            advanceTimeBy(59_999)
+            advanceTimeBy(119_999)
             assertEquals(ConversionState.Loading, model.state.value)
             advanceTimeBy(1)
             runCurrent()

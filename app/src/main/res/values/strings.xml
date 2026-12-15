@@ -237,7 +237,7 @@
     <string name="conversion_title">Dönüştürme</string>
     <string name="conversion_loading">Boyama sayfan hazırlanıyor…</string>
     <string name="conversion_offline">İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.</string>
-    <string name="conversion_timeout">60 saniye içinde yanıt alınamadı. Tekrar deneyebilirsin.</string>
+    <string name="conversion_timeout">2 dakika içinde yanıt alınamadı. Tekrar deneyebilirsin.</string>
     <string name="conversion_server">Sunucu fotoğrafı şu anda dönüştüremedi. Biraz sonra tekrar dene.</string>
     <string name="conversion_connection">Dönüştürme sunucusuna ulaşılamadı. Bağlantını kontrol et.</string>
     <string name="conversion_lan">Boyama sunucusuna ulaşılamadı. Bilgisayar açıkken telefonunu aynı Wi-Fi ağına bağlayıp tekrar dene.</string>
@@ -256,7 +256,7 @@
     <string name="comparison_ready">Boyama sayfan hazır</string>
     <string name="comparison_original">Fotoğraf</string>
     <string name="consent_demo">Bu deneme sürümünde fotoğrafın cihazında kalır ve örnek bir boyama sayfası açılır. Sunuculu sürümde fotoğrafın yalnızca çizime dönüştürmek için gönderilir ve işlemden sonra sunucuda saklanmaz.</string>
-    <string name="consent_server">Fotoğrafın, çizgi film karakterini hazırlamak için dönüştürme sunucusuna gönderilir. İşlem tamamlanınca fotoğrafın sunucuda saklanmaz.</string>
+    <string name="consent_server">Fotoğrafın şifreli bağlantıyla dönüştürme sunucusuna gönderilir. Sunucu, çizgi film karakterini hazırlaması için fotoğrafı OpenAI yapay zekâ hizmetine iletir ve kendisi saklamaz. OpenAI fotoğrafı kendi koşullarına göre bir süre tutabilir. Bu adımı bir yetişkin onaylamalıdır.</string>
     <string name="consent_accept">Onayla ve başla</string>
     <string name="consent_later">Şimdi değil</string>
     <string name="open_coloring">Boyayalım!</string>

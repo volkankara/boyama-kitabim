@@ -3,8 +3,12 @@ from io import BytesIO
 import os
 from pathlib import Path
 import sys
+import base64
+import json
 import threading
 import unittest
+from unittest import mock
+from urllib.error import HTTPError
 
 from aiohttp import FormData
 from aiohttp.test_utils import TestClient, TestServer
@@ -14,6 +18,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import DrawingEngine
+from openai_engine import OpenAIEngine
 from serve import LIMIT, LocalNetwork, make_app
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -72,7 +77,7 @@ class ServiceTest(unittest.IsolatedAsyncioTestCase):
     async def test_two_requests_never_share_the_inference_buffers(self):
         started, release = threading.Event(), threading.Event()
         class HeldEngine:
-            def render(self, _photo):
+            def render(self, _photo, _prompt):
                 started.set()
                 release.wait(timeout=8)
                 return b"complete"
@@ -87,3 +92,37 @@ class ServiceTest(unittest.IsolatedAsyncioTestCase):
             finally:
                 release.set()
                 self.assertEqual((await first).status, 200)
+
+    async def test_public_server_converts_only_with_the_app_token(self):
+        class Fixed:
+            def render(self, _photo, _prompt):
+                return b"complete"
+        public = TestClient(TestServer(make_app(Fixed(), None, "app-token")))
+        async with public:
+            photo = (FIXTURES / "astronaut.jpg").read_bytes()
+            for headers in ({}, {"Authorization": "Bearer other"}):
+                self.assertEqual((await public.post("/v1/convert", data=form(photo), headers=headers)).status, 401)
+            allowed = await public.post("/v1/convert", data=form(photo), headers={"Authorization": "Bearer app-token"})
+            self.assertEqual(allowed.status, 200)
+
+    async def test_openai_drawing_becomes_a_binary_page_and_refusals_are_reported(self):
+        gray = BytesIO()
+        Image.linear_gradient("L").resize((1024, 1536)).save(gray, "PNG")
+        answer = BytesIO(json.dumps({"data": [{"b64_json": base64.b64encode(gray.getvalue()).decode()}]}).encode())
+        refusal = HTTPError("https://api.openai.com", 400, "Bad Request", {}, BytesIO(b'{"error":{}}'))
+        engine = OpenAIEngine("test-key")
+        client = TestClient(TestServer(make_app(engine, LocalNetwork("boyama-test.local"))))
+        async with client:
+            photo = (FIXTURES / "astronaut.jpg").read_bytes()
+            with mock.patch("openai_engine.urlopen", side_effect=[answer, refusal]) as openai:
+                response = await client.post("/v1/convert", data=form(photo))
+                self.assertEqual(response.status, 200)
+                with Image.open(BytesIO(await response.read())) as page:
+                    self.assertEqual((page.size, page.mode), ((768, 1024), "1"))
+                    self.assertEqual(len(page.getcolors()), 2)
+                self.assertEqual((await client.post("/v1/convert", data=form(photo))).status, 502)
+            sent = openai.call_args_list[0].args[0]
+            self.assertEqual(sent.get_header("Authorization"), "Bearer test-key")
+            body = json.loads(sent.data)
+            self.assertEqual(body["prompt"], "Generate a coloring page.")
+            self.assertTrue(body["images"][0]["image_url"].startswith("data:image/jpeg;base64,/9j/"))

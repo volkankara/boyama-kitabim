@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -15,6 +17,7 @@ android {
         versionName = "1.9.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("boolean", "ON_DEVICE", "false")
+        buildConfigField("boolean", "LOCAL_SERVER", "false")
     }
 
     flavorDimensions += "conversion"
@@ -32,6 +35,25 @@ android {
             versionNameSuffix = "-demo"
             buildConfigField("boolean", "DEMO_MODE", "true")
         }
+        create("live") {
+            dimension = "conversion"
+            buildConfigField("boolean", "DEMO_MODE", "false")
+            providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters += it }
+            // Pairing data written by the server installer; a custom HTTPS server uses the system trust store.
+            val paired = Properties().apply {
+                rootProject.file(providers.gradleProperty("connection").orNull ?: "server/connection.properties")
+                    .takeIf { it.isFile }?.inputStream()?.use(::load)
+            }
+            val custom = providers.gradleProperty("CARTOON_SERVER_URL")
+                .orElse(providers.environmentVariable("CARTOON_SERVER_URL")).orNull
+            fun pairing(name: String) = if (custom == null) paired.getProperty(name, "") else ""
+            // Only a server on the home network is paired with a LAN address.
+            buildConfigField("boolean", "LOCAL_SERVER", "${pairing("fallbackIp").isNotEmpty()}")
+            buildConfigField("String", "CARTOON_SERVER_URL", "\"${custom ?: pairing("endpoint")}\"")
+            buildConfigField("String", "SERVER_CA", "\"${pairing("publicCa")}\"")
+            buildConfigField("String", "SERVER_LAN_IP", "\"${pairing("fallbackIp")}\"")
+            buildConfigField("String", "SERVER_TOKEN", "\"${pairing("token")}\"")
+        }
     }
     buildFeatures {
         compose = true
@@ -40,8 +62,10 @@ android {
     androidResources.noCompress += "tflite"
     testOptions.unitTests.isIncludeAndroidResources = true
     sourceSets.maybeCreate("androidTestOffline").assets.srcDir(rootProject.file("server/tests/fixtures"))
-    // Archived HTTP client contracts are exercised only in JVM tests.
-    sourceSets.getByName("test").kotlin.srcDir("src/live/java/com/boyamakitabim/app/conversion/http")
+    // The offline and demo apps exercise the live HTTP client contracts only in JVM tests.
+    listOf("testOffline", "testDemo").forEach {
+        sourceSets.getByName(it).kotlin.srcDir("src/live/java/com/boyamakitabim/app/conversion/http")
+    }
     if (providers.gradleProperty("personalReleaseTest").orNull == "true") {
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("debug")
         testBuildType = "release"
@@ -75,6 +99,7 @@ dependencies {
     implementation("androidx.camera:camera-view:$cameraX")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
     val okHttp = "5.5.1"
+    "liveImplementation"("com.squareup.okhttp3:okhttp:$okHttp")
     testImplementation("com.squareup.okhttp3:okhttp:$okHttp")
 
     testImplementation(composeBom)

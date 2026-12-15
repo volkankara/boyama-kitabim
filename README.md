@@ -1,13 +1,13 @@
 # Boyama Kitabım
 
-4–8 yaş arası çocuklar için bir Android boyama uygulaması.
+4–8 yaş arası çocuklar için Android ve iOS boyama uygulaması.
 
-Çocuk kendinin ya da ailesinin fotoğrafını çeker. Uygulama fotoğrafı **cihazın içinde, internet kullanmadan** bir boyama sayfasına çevirir. Çocuk bu sayfayı parmağıyla boyar.
+Fotoğraf çekilince veya galeriden seçilince dönüşüm otomatik başlar. Çocuk sonucu **Boyayalım!** düğmesiyle açar. Android’in varsayılan `offline` sürümü fotoğrafı **cihazın içinde, internet kullanmadan** işler. Android’in `live` sürümü ve iOS uygulaması dönüştürme sunucusunu kullanır.
 
-> **Durum (9 Aralık 2026)**
-> - Son sürüm **1.9.0**; GitHub'dan APK olarak dağıtılıyor.
-> - `sila` dalında **2.0.0'ın Google Play'e hazırlığı** sürüyor. Şu ana kadar tasarım ve denetim belgeleri yazıldı; uygulama kodu henüz değişmedi.
-> - Ayrıntılar: [docs/DENETIM.md](docs/DENETIM.md).
+> **Geliştirme durumu (15 Aralık 2026)**
+> - [Yayımlanan Android sürümü 1.9.0](https://github.com/volkankara/boyama-kitabim/releases/tag/v1.9.0) GitHub’dan indirilebilir.
+> - `volkankara` dalı, sadeleştirilmiş Android sonuç ekranını ve `main` dalındaki sunucu ve iOS geliştirmelerini içerir.
+> - [Play hazırlığı](docs/DENETIM.md) ve [sunucu dağıtımı](docs/DAGITIM.md) ayrı belgelerde anlatılır.
 
 ## İçindekiler
 
@@ -15,6 +15,7 @@
 - [Mimari](#mimari)
 - [Teknolojiler](#teknolojiler)
 - [Proje yapısı](#proje-yapısı)
+- [Dönüştürme sunucusu](#dönüştürme-sunucusu)
 - [Başlarken](#başlarken)
 - [Testler](#testler)
 - [Yapay zekâ modelleri](#yapay-zekâ-modelleri)
@@ -26,15 +27,17 @@
 
 - **Fotoğraftan boyama sayfası:**
   - Kameradan ya da galeriden gelen fotoğraf, siyah-beyaz bir boyama sayfasına çevrilir.
-  - İşlem tamamen cihazda yapılır.
+  - Android’de çevrimdışı sürüm cihazdaki modelleri, sunuculu sürüm ise eşlenen HTTPS sunucusunu kullanır.
 - **Hazır sayfalar:** 5 kategoride 200 boyama sayfası.
 - **Boyama araçları:** dokun-doldur, fırça, silgi, geri al, yakınlaştırma.
 - **Kaydetme:** Bitmiş resim galeriye PNG olarak kaydedilir (`Pictures/BoyamaKitabim`).
 - **Gizlilik:**
-  - Uygulamanın internet izni yok.
-  - Hiçbir veri toplanmaz ve cihaz dışına gönderilmez.
+  - Çevrimdışı Android sürümü internet izni istemez. Fotoğraf cihazda kalır.
+  - Sunuculu sürümde fotoğraf, bilgilendirme ekranındaki onaydan sonra eşlenen sunucuya gönderilir. Sunucuda OpenAI etkinse fotoğraf bu hizmete de iletilir.
 
 ## Mimari
+
+Çevrimdışı Android sürümünde işlem sırası aşağıdaki gibidir.
 
 ```
 Kamera / galeri
@@ -51,7 +54,7 @@ Galeriye kayıt (MediaStore)
 ```
 
 - Hazır sayfalar doğrudan boyama ekranını kullanır; çizim motoruna uğramaz.
-- Sunucu ve veritabanı yoktur. Çalışmalar uygulamanın kendi depolama alanında dosya olarak tutulur.
+- Çevrimdışı sürüm sunucu gerektirmez. Çalışmalar uygulamanın kendi depolama alanında dosya olarak tutulur.
 - Ekranlar çizim motorunu yalnızca `CartoonConverter` arayüzü üzerinden tanır. Bu yüzden motor değişse de ekran kodu değişmez.
 
 Paket düzeyinde ayrıntı: [app/README.md](app/README.md).
@@ -75,12 +78,31 @@ Paket düzeyinde ayrıntı: [app/README.md](app/README.md).
 boyama-kitabim/
 ├── app/             Android uygulaması            → app/README.md
 ├── docs/            denetim, eksikler, test raporu, tasarımlar → docs/README.md
-├── phone-server/    Boyama Sunucusu (1.x, kaldırılacak) → phone-server/README.md
-├── server/          Windows sunucusu (1.x, silinecek)   → server/README.md
+├── ios/             SwiftUI uygulaması ve kaynak eşleme betiği
+├── phone-server/    Telefonda çalışan Boyama Sunucusu → phone-server/README.md
+├── server/          Python dönüştürme sunucusu, testler ve dağıtım betikleri
 ├── gradle/wrapper/  Gradle sarmalayıcısı
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
+
+iOS projesi derleme sırasında şablonları ve metinleri `app/` dizininden, sunucu eşlemesini `server/` dizininden alır.
+
+## Dönüştürme sunucusu
+
+Yerel geliştirmede `live` sürümü varsayılan olarak `server/connection.properties` dosyasını okur. Eşleme dosyasını değiştirmek için Gradle’a `-Pconnection=dosya/yolu` verin. Sistem tarafından güvenilen bir sertifikaya sahip başka bir HTTPS sunucusu için `CARTOON_SERVER_URL` Gradle özelliği veya ortam değişkeni kullanılabilir.
+
+`GET /health` sunucunun hazır olup olmadığını ve model adını bildirir. `POST /v1/convert` başarılı olduğunda `image/png` döner. `422` fotoğrafta kişi bulunamadığını, `429` sunucunun meşgul olduğunu belirtir. Mobil istemcinin zaman aşımı iki dakikadır.
+
+Sunucu dizininde `openai.key` varsa çizimi OpenAI görsel modeli hazırlar. Aksi halde sunucu kendi modellerini kullanır. Model adı ve günlük sınır `server/openai_engine.py` dosyasındadır. OpenAI’a fotoğraf göndermeden önce yetişkin onayını ve hizmetin yaş koşullarını kontrol edin.
+
+`--public` kipinde her dönüştürme isteği uygulama erişim anahtarını `Authorization: Bearer` başlığında taşımalıdır. Üretim eşlemesi sunucunun IP adresine düzenlenmiş sertifikayı ve ilgili sertifika yetkilisini kullanır.
+
+```sh
+server/deploy/deploy.sh boyama@SUNUCU_IP
+```
+
+Dağıtım betiği seçili kaydı sunucuya kurar, servisi yeniden başlatır ve eşlemeyi `server/production.properties` dosyasına indirir. Yeni sürüm yanıt vermezse önceki sürüme döner. Ayrıntılar için [dağıtım ve geri dönüş kılavuzuna](docs/DAGITIM.md) bakın.
 
 ## Başlarken
 
@@ -94,10 +116,12 @@ boyama-kitabim/
 
 ### Kurulum
 
-1. Repoyu klonlayın ve `sila` dalına geçin:
+1. Depoyu klonlayın ve çalışacağınız dala geçin.
 
    ```bash
-   git clone git@github.com:volkankara79-maker/boyama-kitabim.git && cd boyama-kitabim && git checkout sila
+   git clone https://github.com/volkankara/boyama-kitabim.git
+   cd boyama-kitabim
+   git switch volkankara
    ```
 
 2. Projeyi Android Studio ile açın. Android Studio, SDK yolunu içeren `local.properties` dosyasını kendisi oluşturur. Bu dosya git'e eklenmez.
@@ -119,9 +143,8 @@ Windows'ta aşağıdaki komutlarda `./gradlew` yerine `.\gradlew.bat` kullanıl�
 | Varyant | Açıklama | Kullanım |
 |---|---|---|
 | `offline` (varsayılan) | Gerçek çizim motoru; modeller APK'nın içinde | Geliştirme ve yayın |
-| `demo` | Çizim motoru yok; her fotoğrafa sabit bir örnek sayfa döner. Ayrı uygulama kimliğiyle (`.demo`) kurulur | Arayüz çalışması, hızlı test |
-
-`app/src/live/` eski sunucu sürümünden kalmadır. Derlemeye girmez ve silinecektir.
+| `demo` | Her fotoğraf için sabit bir örnek sayfa açar. Ayrı uygulama kimliğiyle (`.demo`) kurulur | Arayüz çalışması, hızlı test |
+| `live` | Fotoğrafı eşlenen HTTPS sunucusunda çizime dönüştürür | Yerel geliştirme ve üretim |
 
 ### Derleme ve çalıştırma
 
@@ -136,6 +159,8 @@ APK üretmek için:
 ```bash
 ./gradlew :app:installOfflineDebug
 ```
+
+Sunuculu Android sürümünü eşleme dosyasıyla kurmak için `./gradlew :app:installLiveDebug` komutunu çalıştırın. `live` ve `offline` aynı uygulama kimliğini kullanır ve birbirinin üzerine kurulur.
 
 > **Yayın derlemesi:** Bugünkü yayın derlemesi yalnızca kişisel deneme içindir. `-PpersonalReleaseTest=true` ile debug anahtarıyla imzalanır ve Play'e yüklenemez. Play App Signing ile imzalama Faz 4'te eklenecek ([Play hazırlığı](docs/tasarim/2026-12-09-play-store-hazirlik-design.md)).
 
@@ -184,6 +209,7 @@ Kaynaklar: [Astronot](https://scikit-image.org/docs/stable/api/skimage.data.html
 | [DENETIM.md](docs/DENETIM.md) | Mevcut durum, hedefler, yol haritası, "yayına hazır" tanımı, karar kaydı. **Önce bunu okuyun.** |
 | [EKSIKLER.md](docs/EKSIKLER.md) | Numaralı eksik listesi (U, K, bölüm 2) |
 | [TEST-RAPORU-2026-12-09.md](docs/TEST-RAPORU-2026-12-09.md) | Olumlu ve olumsuz senaryo testleri, otomatik test sonuçları |
+| [DAGITIM.md](docs/DAGITIM.md) | Sunucunun kurulumu, sürümlü dağıtım ve geri dönüş |
 | [docs/tasarim/](docs/tasarim/) | Tasarım belgeleri (Play hazırlığı, Motor v2) |
 | [docs/README.md](docs/README.md) | Belge dizini ve yazım kuralları |
 
