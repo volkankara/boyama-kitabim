@@ -48,3 +48,7 @@ local.properties
 *.sqlite3
 *.db
 *.hprof
+
+# Deneme çıktıları
+/docs/tasarim/cizgi-film-deneme/*.mp4
+/docs/tasarim/cizgi-film-deneme/*.wav

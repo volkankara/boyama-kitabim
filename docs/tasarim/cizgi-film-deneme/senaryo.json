@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "durationMs": 15000,
+  "engine": "puppet",
+  "scenes": [
+    { "pages": ["child"],    "motion": "WAVE",  "background": "MEADOW", "transcript": "Bu benim, herkese el sallıyorum" },
+    { "pages": ["cat"],      "motion": "DANCE", "background": "PARTY",  "transcript": "Kedim dans ediyor" },
+    { "pages": ["penguin"],  "motion": "JUMP",  "background": "ICE",    "transcript": "Penguen buzda zıplıyor" },
+    { "pages": ["rocket"],   "motion": "FLY",   "background": "SPACE",  "transcript": "Roketim uzaya uçuyor" },
+    { "pages": ["longneck", "child", "cat", "penguin"], "motion": "DANCE", "background": "MEADOW", "transcript": "Dinozor gelince hep birlikte dans ediyorlar" }
+  ]
+}

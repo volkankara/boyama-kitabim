@@ -16,6 +16,8 @@ Projeye yeni gelen biri için okuma sırası:
 |---|---|---|
 | [Play Store'a hazırlık](tasarim/2026-12-09-play-store-hazirlik-design.md) | Faz 0–4: CI, kararlılık, kalıcı çalışmalar, mağaza uyumu, yayın paketi | Onay bekliyor |
 | [Çizim motoru v2](tasarim/2026-12-09-cizim-motoru-v2-design.md) | Yeni, açık lisanslı çizim motoru ve çocuk için sade fotoğraf akışı | Onaylandı, 10 Aralık 2026 |
+| [Çizgi Filmim](tasarim/2026-12-15-cizgi-film-design.md) | Beş boyamadan, çocuğun sesli tarifiyle 15 saniyelik film; sunucu ve Android | Onay bekliyor |
+| [Çizgi Filmim: iOS yapısı](tasarim/2026-12-15-cizgi-film-ios-design.md) | Aynı özelliğin iOS dosyaları, deposu ve adımları | Onay bekliyor |
 
 ## Klasörler
 
@@ -23,6 +25,7 @@ Projeye yeni gelen biri için okuma sırası:
 |---|---|
 | `tasarim/` | Tasarım belgeleri. Ad biçimi: `YYYY-AA-GG-konu-design.md` |
 | `tasarim/cizim-motoru-v2-deneme/` | Motor v2 denemesinin Python betikleri (`lineart.py`: başvuru uygulaması, `sheet.py`: karşılaştırma sayfası) ve fotoğraf kaynakları (`KAYNAKLAR.md`) |
+| `tasarim/cizgi-film-deneme/` | Örnek kukla filmini üreten Python betikleri, senaryo ve örnek sayfalar (`KAYNAKLAR.md`) |
 | `arsiv/` | Değiştirilmeden saklanan eski belgeler. Örneğin 1.9.0 README'si |
 
 ## Yazım kuralları
